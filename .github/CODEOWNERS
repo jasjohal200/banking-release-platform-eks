@@ -1,0 +1,43 @@
+# The only verified owner today. Unknown/shared files default to cloud ownership.
+* @earlier-contributor
+
+# Application ownership; replace these owners only after real teams are verified.
+/apps/ @earlier-contributor
+/tests/ @earlier-contributor
+/Dockerfile* @earlier-contributor
+/.dockerignore @earlier-contributor
+/compose.yaml @earlier-contributor
+/compose.yml @earlier-contributor
+/docker-compose*.yaml @earlier-contributor
+/docker-compose*.yml @earlier-contributor
+/BankingReleasePlatform.sln @earlier-contributor
+/Directory.Build.props @earlier-contributor
+/global.json @earlier-contributor
+/README.md @earlier-contributor
+/scripts/smoke-test.ps1 @earlier-contributor
+/scripts/test-local.ps1 @earlier-contributor
+/docs/application/ @earlier-contributor
+
+# Sensitive ownership LAST: never overridden by later application patterns.
+/infra/ @earlier-contributor
+/helm/ @earlier-contributor
+/.github/ @earlier-contributor
+/scripts/bootstrap/ @earlier-contributor
+/scripts/infra/ @earlier-contributor
+/scripts/deploy/ @earlier-contributor
+/scripts/governance/ @earlier-contributor
+/docs/governance/ @earlier-contributor
+/docs/phase2/ @earlier-contributor
+/iam/ @earlier-contributor
+/policies/ @earlier-contributor
+/config/aws/ @earlier-contributor
+/config/iam/ @earlier-contributor
+/AGENTS.md @earlier-contributor
+/.gitignore @earlier-contributor
+*.tf @earlier-contributor
+*.tf.json @earlier-contributor
+*.hcl @earlier-contributor
+*.tfvars* @earlier-contributor
+*.tfbackend* @earlier-contributor
+CODEOWNERS @earlier-contributor
+/.github/CODEOWNERS @earlier-contributor
