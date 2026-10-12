@@ -1,4 +1,6 @@
 replicaCount: 2
+ownership:
+  owner: EarlierContributor
 replicas:
   account: null
   payment: null

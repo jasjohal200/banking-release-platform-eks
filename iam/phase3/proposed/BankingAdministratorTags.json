@@ -1,0 +1,47 @@
+{
+  "example-cloud-Earlier Contributor-banking-eks-cluster": {
+    "Project": "BankingReleasePlatform",
+    "Environment": "dev",
+    "ManagedBy": "Terraform",
+    "Owner": "EarlierContributor",
+    "Purpose": "CloudEngineerTraining",
+    "Name": "example-cloud-Earlier Contributor-banking-eks-cluster",
+    "Component": "eks"
+  },
+  "example-cloud-Earlier Contributor-banking-fargate-execution": {
+    "Project": "BankingReleasePlatform",
+    "Environment": "dev",
+    "ManagedBy": "Terraform",
+    "Owner": "EarlierContributor",
+    "Purpose": "CloudEngineerTraining",
+    "Name": "example-cloud-Earlier Contributor-banking-fargate-execution",
+    "Component": "fargate"
+  },
+  "example-cloud-Earlier Contributor-banking-flow-logs": {
+    "Project": "BankingReleasePlatform",
+    "Environment": "dev",
+    "ManagedBy": "Terraform",
+    "Owner": "EarlierContributor",
+    "Purpose": "CloudEngineerTraining",
+    "Name": "example-cloud-Earlier Contributor-banking-flow-logs",
+    "Component": "logging"
+  },
+  "example-cloud-Earlier Contributor-banking-app-deploy-dev": {
+    "Project": "BankingReleasePlatform",
+    "Environment": "dev",
+    "ManagedBy": "Terraform",
+    "Owner": "EarlierContributor",
+    "Purpose": "CloudEngineerTraining",
+    "Name": "banking-dev-app-deployment",
+    "Component": "security"
+  },
+  "banking-dev-kms": {
+    "Project": "BankingReleasePlatform",
+    "Environment": "dev",
+    "ManagedBy": "Terraform",
+    "Owner": "EarlierContributor",
+    "Purpose": "CloudEngineerTraining",
+    "Name": "banking-dev-kms",
+    "Component": "security"
+  }
+}
