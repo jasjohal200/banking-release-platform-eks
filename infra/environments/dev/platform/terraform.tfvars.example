@@ -20,3 +20,6 @@ addon_versions = {
 
 owner = "EarlierContributor"
 # cost_center = "ACTUAL_APPROVED_VALUE" # optional; omit until assigned
+
+# Full shared-role audit is required before approving reuse.
+prod_deployer_role_arn = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-deploy-prod"
