@@ -286,15 +286,15 @@
         },
         "roleArn": {
           "type": "string",
-          "pattern": "^$|^arn:aws:iam::123456789012:role/([A-Za-z0-9_+=,.@-]+/)*example-cloud-Earlier Contributor-banking-payment-runtime-dev$"
+          "pattern": "^$|^arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-payment-runtime-(dev|prod)$"
         },
         "queueUrl": {
           "type": "string",
-          "pattern": "^$|^https://sqs\\.us-east-2\\.amazonaws\\.com/123456789012/banking-dev-[a-z0-9-]+$"
+          "pattern": "^$|^https://sqs\\.us-east-2\\.amazonaws\\.com/123456789012/banking-(dev|prod)-payments$"
         },
         "deadLetterQueueUrl": {
           "type": "string",
-          "pattern": "^$|^https://sqs\\.us-east-2\\.amazonaws\\.com/123456789012/banking-dev-[a-z0-9-]+$"
+          "pattern": "^$|^https://sqs\\.us-east-2\\.amazonaws\\.com/123456789012/banking-(dev|prod)-payments-dlq$"
         }
       }
     },
