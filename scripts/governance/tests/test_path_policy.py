@@ -6,13 +6,13 @@ from pathlib import Path
 spec = importlib.util.spec_from_file_location("policy", Path(__file__).parents[1] / "validate_pr_paths.py")
 policy = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(policy)
-REPO = "earlier-contributor/BankingReleasePlatform-AWS-EKS"
+REPO = "jasjohal200/banking-release-platform-eks"
 
 
 def pull_request(source="feature/app", target="dev", cloud=False, count=1):
     return {"head": {"ref": source, "sha": "a" * 40, "repo": {"full_name": REPO}},
             "base": {"ref": target, "sha": "b" * 40, "repo": {"full_name": REPO}},
-            "user": {"id": 150286776 if cloud else 0}, "changed_files": count}
+            "user": {"id": 12345678 if cloud else 0}, "changed_files": count}
 
 
 def file(path, status="modified", previous=None):
