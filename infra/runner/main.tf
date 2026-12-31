@@ -39,9 +39,9 @@ locals {
   name = "banking-release-deployer"
   tags = {
     Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform",
-    Owner   = "EarlierContributor", Purpose = "CloudEngineerTraining", Component = "ephemeral-runner"
+    Owner   = "JasJohal", Purpose = "CloudEngineerTraining", Component = "ephemeral-runner"
   }
-  role_arn    = "arn:aws:iam::${var.expected_account_id}:role/example-cloud-Earlier Contributor-banking-codebuild-runner"
+  role_arn    = "arn:aws:iam::${var.expected_account_id}:role/banking-codebuild-runner"
   project_arn = "arn:aws:codebuild:${var.aws_region}:${var.expected_account_id}:project/${local.name}"
   log_arn     = "arn:aws:logs:${var.aws_region}:${var.expected_account_id}:log-group:/banking/banking-dev/codebuild:*"
 }
@@ -126,7 +126,7 @@ locals {
 }
 
 resource "aws_iam_policy" "boundary" {
-  name        = "example-cloud-Earlier Contributor-banking-codebuild-runner-boundary"
+  name        = "banking-codebuild-runner-boundary"
   description = "Maximum service permissions for the ephemeral Banking CodeBuild runner"
   policy      = local.runner_permissions
   tags        = merge(local.tags, { Name = "${local.name}-boundary" })
@@ -135,7 +135,7 @@ resource "aws_iam_policy" "boundary" {
 }
 
 resource "aws_iam_role" "runner" {
-  name                 = "example-cloud-Earlier Contributor-banking-codebuild-runner"
+  name                 = "banking-codebuild-runner"
   permissions_boundary = aws_iam_policy.boundary.arn
   assume_role_policy = jsonencode({
     Version = "2012-10-17"
@@ -204,7 +204,7 @@ resource "aws_codebuild_project" "runner" {
   project_visibility = "PRIVATE"
   source {
     type            = "GITHUB"
-    location        = "https://github.com/earlier-contributor/BankingReleasePlatform-AWS-EKS.git"
+    location        = "https://github.com/jasjohal200/banking-release-platform-eks.git"
     git_clone_depth = 1
     auth {
       type     = "CODECONNECTIONS"
