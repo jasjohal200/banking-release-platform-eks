@@ -88,7 +88,7 @@ def permission_simulations(call=read):
 
 def preflight(inputs, call=read):
     identity = call("sts", "get-caller-identity")
-    require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(f"arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/"), "Wrong assumed identity")
+    require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(f"arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/"), "Wrong assumed identity")
     for name in ROLE_NAMES.values():
         require(call("iam", "get-role", "--role-name", name).get("absent") is True, "Role already exists; stop for review without import or repair: " + name)
     name = BOOTSTRAP.split("/")[-1]

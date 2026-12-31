@@ -18,7 +18,7 @@ KEY = 'banking-release-platform/shared/platform-caps/terraform.tfstate'
 NAMES = {f'BankingTerraformProvisioner-Platform-{i}' for i in [1,2,3]}
 ARNS = {name:f'arn:aws:iam::{ACCOUNT}:policy/{name}' for name in NAMES}
 TAGS = dict(Project='BankingReleasePlatform', Environment='shared', ManagedBy='Terraform',
-            Owner='EarlierContributor', Purpose='CloudEngineerTraining', Component='platform-caps')
+            Owner='JasJohal', Purpose='CloudEngineerTraining', Component='platform-caps')
 
 
 def documents(bindings):
@@ -35,7 +35,7 @@ def documents(bindings):
 
 
 def configuration(env):
-    require(env.get('GITHUB_REPOSITORY')=='earlier-contributor/BankingReleasePlatform-AWS-EKS' and
+    require(env.get('GITHUB_REPOSITORY')=='jasjohal200/banking-release-platform-eks' and
             env.get('GITHUB_REF')=='refs/heads/dev', 'Publish only reviewed Banking/dev')
     require(env.get('AWS_OPERATIONS_ENABLED')==env.get('BOOTSTRAP_STATE_READY')=='true' and
             env.get('CLEANUP_ENABLED')!='true', 'Verified backend and authorized creation window required')
@@ -110,11 +110,11 @@ def preflight(config,call=aws,state=None):
     authorization(call)
     identity=call('sts','get-caller-identity')
     require(identity.get('Account')==ACCOUNT and identity.get('Arn','').startswith(
-        f'arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/'), 'Wrong publisher OIDC session')
+        f'arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/'), 'Wrong publisher OIDC session')
     foundation=existing_outputs(foundation_state(),call)
     require(foundation and foundation['kms_key_arn']['value']==config['bindings']['kms_key_arn'] and
             foundation['operator_role_arn']['value']==OPERATOR,'Foundation binding changed')
-    network=existing_seed(network_state(),{'owner':'EarlierContributor','vpc_cidr':'10.70.0.0/16'},call)
+    network=existing_seed(network_state(),{'owner':'JasJohal','vpc_cidr':'10.70.0.0/16'},call)
     require(network and all(network[k]==config['bindings'][k] for k in ['vpc_id','default_security_group_id']),'Network binding changed')
     managed=state_review(read_state() if state is None else state,config)
     owned={r['values']['name'] for r in managed if r['type']=='aws_iam_policy'}
@@ -171,7 +171,7 @@ if __name__=='__main__':
         authorization(aws)
         identity=aws('sts','get-caller-identity')
         require(identity.get('Account')==ACCOUNT and identity.get('Arn','').startswith(
-            f'arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/'), 'Wrong publisher verification session')
+            f'arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/'), 'Wrong publisher verification session')
         proof=[verify_policy(name,config) for name in sorted(NAMES)]
         Path('caps-verification.json').write_text(json.dumps(dict(verified=True,policies=proof,no_role_mutations=True),indent=2))
         with open(os.environ['GITHUB_OUTPUT'],'a') as out:out.write('policy_review_json='+json.dumps([dict(arn=p['arn'],sha256=p['sha256']) for p in proof],separators=(',',':'))+'\n')

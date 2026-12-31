@@ -28,7 +28,7 @@ def digest(value):
 
 def inventory():
     identity = aws("sts", "get-caller-identity")
-    require(identity["Account"] == ACCOUNT and "assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/" in identity["Arn"],
+    require(identity["Account"] == ACCOUNT and "assumed-role/cloudops-bootstrap/" in identity["Arn"],
             "Only the Banking bootstrap identity may retire project images")
     result = {"account": ACCOUNT, "region": "us-east-2", "repositories": {}}
     for name in REPOSITORIES:

@@ -7,9 +7,9 @@ from pathlib import Path
 
 STATE_KEY = "banking-release-platform/dev/platform/terraform.tfstate"
 ROLE_NAMES = {
-    "cluster_role_arn": "example-cloud-Earlier Contributor-banking-eks-cluster",
-    "fargate_execution_role_arn": "example-cloud-Earlier Contributor-banking-fargate-execution",
-    "flow_log_role_arn": "example-cloud-Earlier Contributor-banking-flow-logs",
+    "cluster_role_arn": "banking-eks-cluster",
+    "fargate_execution_role_arn": "banking-fargate-execution",
+    "flow_log_role_arn": "banking-flow-logs",
 }
 
 
@@ -25,7 +25,7 @@ def configuration(env):
     account = env["AWS_EXPECTED_ACCOUNT_ID"]
     if account != "123456789012" or env["AWS_REGION"] != "us-east-2":
         raise ValueError("Verify account and approved Ohio Region.")
-    if env["TF_STATE_BUCKET"] != "contributor-banking-tfstate-" + account:
+    if env["TF_STATE_BUCKET"] != "banking-tfstate-" + account:
         raise ValueError("Only the existing dedicated Banking bucket is allowed.")
     from iam_contract import BOOTSTRAP, ROLE_ARNS
     if env.get("ROLE_ARN") != BOOTSTRAP or env.get("IAM_PREREQUISITES_READY") != "true":
@@ -40,7 +40,7 @@ def configuration(env):
     if set(inputs) - allowed:
         raise ValueError("Unknown/stale platform fields are not accepted.")
     inputs.setdefault("kubernetes_version", "1.36")
-    inputs.setdefault("owner", "EarlierContributor")
+    inputs.setdefault("owner", "JasJohal")
     for field in ("owner", "cost_center"):
         value = inputs.get(field)
         if (field == "owner" or value is not None) and (not isinstance(value, str) or not value.strip() or len(value) > 128 or value != value.strip() or "REPLACE" in value.upper()):
@@ -51,7 +51,7 @@ def configuration(env):
     if "/" in inputs["fargate_execution_role_arn"].split(":role/")[1]:
         raise ValueError("Fargate execution roles cannot have an IAM path.")
     for field in ("operator_role_arn", "deployer_role_arn", "prod_deployer_role_arn"):
-        if not inputs[field].startswith(f"arn:aws:iam::{account}:role/") or inputs[field].endswith("/example-cloud-Earlier Contributor-cloudops-bootstrap"):
+        if not inputs[field].startswith(f"arn:aws:iam::{account}:role/") or inputs[field].endswith("/cloudops-bootstrap"):
             raise ValueError("Access entries must use verified same-account IAM roles.")
     if inputs["operator_role_arn"] == inputs["deployer_role_arn"]:
         raise ValueError("Operator and namespace deployer must be distinct.")

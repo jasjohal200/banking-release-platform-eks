@@ -11,9 +11,9 @@ import re
 
 ACCOUNT = "123456789012"
 ROLE_NAMES = (
-    "example-cloud-Earlier Contributor-banking-eks-cluster",
-    "example-cloud-Earlier Contributor-banking-fargate-execution",
-    "example-cloud-Earlier Contributor-banking-flow-logs",
+    "banking-eks-cluster",
+    "banking-fargate-execution",
+    "banking-flow-logs",
 )
 ACTIONS = {
     "organizations:list-policies-for-target": "organizations:ListPoliciesForTarget",

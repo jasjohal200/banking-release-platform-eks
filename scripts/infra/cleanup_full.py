@@ -35,7 +35,7 @@ UNTAGGABLE = {"terraform_data", "aws_route", "aws_route_table_association",
 def inputs(env):
     target = env.get("TARGET")
     require(target in KEYS and env.get("OPERATION") in {"plan", "apply"}, "Unknown full-stack cleanup target/operation")
-    require(env.get("GITHUB_REPOSITORY") == "earlier-contributor/BankingReleasePlatform-AWS-EKS" and
+    require(env.get("GITHUB_REPOSITORY") == "jasjohal200/banking-release-platform-eks" and
             env.get("GITHUB_REF") == "refs/heads/dev" and
             env.get("CLEANUP_ENABLED") == "true" and env.get("AWS_OPERATIONS_ENABLED") == "false",
             "Only the protected cleanup window on dev may destroy Banking resources")
@@ -121,7 +121,7 @@ def state_review(state, config, env):
             require(value.get("name") == "banking-release-deployer" and value.get("project_visibility") == "PRIVATE",
                     "Unexpected CodeBuild project")
         if address == "aws_iam_role.runner":
-            require(value.get("arn") == f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-codebuild-runner",
+            require(value.get("arn") == f"arn:aws:iam::{ACCOUNT}:role/banking-codebuild-runner",
                     "Unexpected runner service role")
     return {"target": target, "state_key": config["key"], "lineage": state["lineage"],
             "serial": state["serial"], "inventory": managed}
@@ -204,9 +204,9 @@ def delete_cap(config):
     if target in {"runner", "runtime-prerequisites", "platform"}:
         doc["Statement"].append({"Effect": "Allow", "Action": ["iam:DeleteRole", "iam:DeleteRolePolicy",
                                   "iam:DetachRolePolicy", "iam:DeletePolicy", "iam:DeleteOpenIDConnectProvider"],
-                                 "Resource": [f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-*",
+                                 "Resource": [f"arn:aws:iam::{ACCOUNT}:role/banking-*",
                                               f"arn:aws:iam::{ACCOUNT}:policy/BankingReleasePlatform*",
-                                              f"arn:aws:iam::{ACCOUNT}:policy/example-cloud-Earlier Contributor-banking-codebuild-runner-boundary",
+                                              f"arn:aws:iam::{ACCOUNT}:policy/banking-codebuild-runner-boundary",
                                               f"arn:aws:iam::{ACCOUNT}:oidc-provider/oidc.eks.us-east-2.amazonaws.com/id/*"]})
     doc["Statement"].append({"Effect": "Allow", "Action": "s3:PutObject",
                              "Resource": "arn:aws:s3:::" + BUCKET + "/" + config["key"]})

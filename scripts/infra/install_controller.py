@@ -9,7 +9,7 @@ import urllib.request
 
 ACCOUNT = "123456789012"
 REGION = "us-east-2"
-ROLE = f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-alb-controller"
+ROLE = f"arn:aws:iam::{ACCOUNT}:role/banking-alb-controller"
 CHART_URL = "https://aws.github.io/eks-charts/aws-load-balancer-controller-3.6.0.tgz"
 CHART_SHA256 = "ee0403fcd713d6f1d28b1ff17d0d6d47e011cc4dd727a0aed0d95ae46897226a"
 

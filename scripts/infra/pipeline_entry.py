@@ -10,7 +10,7 @@ from iam_contract import ACCOUNT, REGION, require
 
 
 def entry(env):
-    require(env.get('GITHUB_REPOSITORY') == 'earlier-contributor/BankingReleasePlatform-AWS-EKS'
+    require(env.get('GITHUB_REPOSITORY') == 'jasjohal200/banking-release-platform-eks'
             and env.get('GITHUB_REF') == 'refs/heads/dev'
             and env.get('GITHUB_EVENT_NAME') == 'workflow_dispatch',
             'Deploy only reviewed dev; PR CI cannot obtain AWS access')

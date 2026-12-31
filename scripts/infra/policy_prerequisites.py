@@ -13,11 +13,11 @@ CAP = f'arn:aws:iam::{ACCOUNT}:policy/BankingTerraformProvisioner-IamPrerequisit
 POLICIES = {'boundary': (BOUNDARY, 'BankingServicePermissionsBoundary.json'),
             'iam_cap': (CAP, 'BankingTerraformProvisioner-IamPrerequisites.json')}
 FOLDER = Path(__file__).resolve().parents[2] / 'iam/provisioning/proposed'
-TAGS = dict(Project='BankingReleasePlatform', Environment='shared', ManagedBy='Terraform', Owner='EarlierContributor', Purpose='CloudEngineerTraining', Component='policy-iam')
+TAGS = dict(Project='BankingReleasePlatform', Environment='shared', ManagedBy='Terraform', Owner='JasJohal', Purpose='CloudEngineerTraining', Component='policy-iam')
 
 
 def configuration(env):
-    require(env.get('GITHUB_REPOSITORY') == 'earlier-contributor/BankingReleasePlatform-AWS-EKS' and env.get('GITHUB_REF') == 'refs/heads/dev', 'Only reviewed Banking/dev may publish policies')
+    require(env.get('GITHUB_REPOSITORY') == 'jasjohal200/banking-release-platform-eks' and env.get('GITHUB_REF') == 'refs/heads/dev', 'Only reviewed Banking/dev may publish policies')
     require(env.get('POLICY_PUBLISH_ENABLED') == 'true' and env.get('AWS_OPERATIONS_ENABLED') == 'true' and env.get('CLEANUP_ENABLED') != 'true', 'Explicit policy publication window; cleanup must be disabled')
     require(env.get('BOOTSTRAP_STATE_READY') == 'true' and env.get('ROLE_ARN') == BOOTSTRAP and env.get('AWS_EXPECTED_ACCOUNT_ID') == ACCOUNT and env.get('AWS_REGION') == REGION and env.get('TF_STATE_BUCKET') == BUCKET, 'Wrong verified identity/account/backend')
     require(env.get('OPERATION') in {'plan', 'apply'}, 'First creation only; no update/delete/import')
@@ -62,7 +62,7 @@ def read(service, operation, *args):
 
 def preflight(call=read):
     identity = call('sts', 'get-caller-identity')
-    require(identity.get('Account') == ACCOUNT and identity.get('Arn', '').startswith(f'arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/'), 'Wrong publisher OIDC identity')
+    require(identity.get('Account') == ACCOUNT and identity.get('Arn', '').startswith(f'arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/'), 'Wrong publisher OIDC identity')
     authorization = verify_authorization(call)
     simulations = {}
     for key, (arn, _) in POLICIES.items():

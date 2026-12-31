@@ -11,7 +11,7 @@ PROJECT = "banking-release-deployer"
 
 
 def configuration(env):
-    require(env.get("GITHUB_REPOSITORY") == "earlier-contributor/BankingReleasePlatform-AWS-EKS"
+    require(env.get("GITHUB_REPOSITORY") == "jasjohal200/banking-release-platform-eks"
             and env.get("GITHUB_REF") == "refs/heads/dev", "Runner provisioning uses reviewed dev only")
     require(env.get("AWS_OPERATIONS_ENABLED") == "true" and env.get("CLEANUP_ENABLED") != "true",
             "Creation and cleanup cannot overlap")

@@ -39,12 +39,12 @@ def digest(value):
 
 
 def configuration(env):
-    require(env.get("GITHUB_REPOSITORY") == "earlier-contributor/BankingReleasePlatform-AWS-EKS" and
+    require(env.get("GITHUB_REPOSITORY") == "jasjohal200/banking-release-platform-eks" and
             env.get("GITHUB_REF") == "refs/heads/dev", "Only reviewed Banking/dev may deploy")
     require(all(env.get(k) == "true" for k in ("AWS_OPERATIONS_ENABLED", "DATA_OPERATIONS_ENABLED", "BOOTSTRAP_STATE_READY")),
             "Separate explicit data authorization and completed backend are required")
     require(env.get("AWS_EXPECTED_ACCOUNT_ID") == ACCOUNT and env.get("AWS_REGION") == REGION and
-            env.get("TF_STATE_BUCKET") == "contributor-banking-tfstate-" + ACCOUNT, "Wrong account/region/backend")
+            env.get("TF_STATE_BUCKET") == "banking-tfstate-" + ACCOUNT, "Wrong account/region/backend")
     require(env.get("OPERATION") in {"plan", "apply"}, "No destroy or recovery operation is authorized")
     if env["OPERATION"] == "apply":
         require(env.get("APPROVAL") == "APPLY-REVIEWED-PHASE6-PLAN", "Require explicit Phase 6 apply phrase and second review")
@@ -63,7 +63,7 @@ def configuration(env):
     patterns = {
         "kms_key_arn": f"arn:aws:kms:{REGION}:{ACCOUNT}:key/[a-f0-9-]{{36}}",
         "engine_version": r"17\.[0-9]+", "instance_class": r"db\.t4g\.(micro|small|medium)",
-        "monitoring_role_arn": f"arn:aws:iam::{ACCOUNT}:role/(?:[A-Za-z0-9_+=,.@-]+/)*example-cloud-Earlier Contributor-banking-rds-monitoring" + ("-prod" if ENVIRONMENT == "prod" else ""),
+        "monitoring_role_arn": f"arn:aws:iam::{ACCOUNT}:role/(?:[A-Za-z0-9_+=,.@-]+/)*banking-rds-monitoring" + ("-prod" if ENVIRONMENT == "prod" else ""),
         "alert_topic_arn": f"arn:aws:sns:{REGION}:{ACCOUNT}:{NAME}-[A-Za-z0-9_-]+"}
     for key, pattern in patterns.items():
         require(isinstance(values[key], str) and re.fullmatch(pattern, values[key]), "Invalid approved " + key)
@@ -123,7 +123,7 @@ def audit(plan, values, *, effective_tags=True):
     require(all(r["change"]["actions"] == ["create"] for r in resources),
             "Initial data workflow permits only creation: existing/no-op/update/delete/replacement requires separate recovery review")
     common = {"Project": "BankingReleasePlatform", "Environment": ENVIRONMENT, "ManagedBy": "Terraform",
-              "Owner": "EarlierContributor", "Purpose": "CloudEngineerTraining"}
+              "Owner": "JasJohal", "Purpose": "CloudEngineerTraining"}
     if values.get("cost_center") is not None:
         common["CostCenter"] = values["cost_center"]
     untaggable = {"terraform_data", "aws_sqs_queue_redrive_policy", "aws_sqs_queue_redrive_allow_policy",

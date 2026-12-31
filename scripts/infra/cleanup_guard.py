@@ -25,7 +25,7 @@ UNTAGGABLE = LOCAL | {"aws_route", "aws_route_table_association", "aws_ecr_lifec
 
 
 def inputs(env):
-    require(env.get("GITHUB_REPOSITORY") == "earlier-contributor/BankingReleasePlatform-AWS-EKS" and env.get("GITHUB_REF") == "refs/heads/dev", "Cleanup uses reviewed Banking/dev only")
+    require(env.get("GITHUB_REPOSITORY") == "jasjohal200/banking-release-platform-eks" and env.get("GITHUB_REF") == "refs/heads/dev", "Cleanup uses reviewed Banking/dev only")
     require(env.get("CLEANUP_ENABLED") == "true" and env.get("AWS_OPERATIONS_ENABLED") == "false", "Explicit cleanup window; creation must be disabled")
     require(env.get("ROLE_ARN") == BOOTSTRAP and env.get("AWS_EXPECTED_ACCOUNT_ID") == ACCOUNT and env.get("AWS_REGION") == REGION and env.get("TF_STATE_BUCKET") == BUCKET, "Wrong cleanup identity/account/Region/backend")
     target = env.get("TARGET")
@@ -206,7 +206,7 @@ def aws(service, operation, *arguments, absent_codes=()):
 
 def check_identity():
     identity = aws("sts", "get-caller-identity")
-    require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(f"arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/"), "Wrong cleanup OIDC session")
+    require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(f"arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/"), "Wrong cleanup OIDC session")
     return identity
 
 

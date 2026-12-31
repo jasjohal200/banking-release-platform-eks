@@ -22,7 +22,7 @@ def run(*args, timeout=180):
 
 
 def preflight(operation):
-    require(os.environ.get("GITHUB_REPOSITORY") == "earlier-contributor/BankingReleasePlatform-AWS-EKS" and
+    require(os.environ.get("GITHUB_REPOSITORY") == "jasjohal200/banking-release-platform-eks" and
             os.environ.get("GITHUB_REF") == "refs/heads/dev" and
             os.environ.get("CLEANUP_ENABLED") == "true" and
             os.environ.get("AWS_OPERATIONS_ENABLED") == "false", "Protected cleanup window required")
@@ -33,7 +33,7 @@ def preflight(operation):
         require(os.environ.get("APPROVAL") == "DESTROY-REVIEWED-BANKING-APPLICATIONS",
                 "Exact application cleanup phrase required")
     identity = json.loads(run("aws", "sts", "get-caller-identity", "--output", "json"))
-    require(identity.get("Account") == ACCOUNT and "assumed-role/example-cloud-Earlier Contributor-banking-operator/" in identity.get("Arn", ""),
+    require(identity.get("Account") == ACCOUNT and "assumed-role/banking-operator/" in identity.get("Arn", ""),
             "Only the approved Banking operator may remove Kubernetes resources")
 
 

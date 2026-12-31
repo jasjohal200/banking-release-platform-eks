@@ -24,7 +24,7 @@ def inputs(env):
     values = json.loads(env.get("VPC_SEED_INPUTS_JSON") or "{}")
     require(isinstance(values, dict) and not set(values) - {"vpc_cidr", "owner", "cost_center"}, "Only VPC CIDR and ownership tags belong in this stage")
     values.setdefault("vpc_cidr", "10.70.0.0/16")
-    values.setdefault("owner", "EarlierContributor")
+    values.setdefault("owner", "JasJohal")
     require(values["vpc_cidr"] == "10.70.0.0/16", "Use the reviewed Banking CIDR")
     for field in ("owner", "cost_center"):
         value = values.get(field)
@@ -96,7 +96,7 @@ def aws(service, operation, *args):
 
 def policy_check(values, call=aws):
     identity = call("sts", "get-caller-identity")
-    require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(f"arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/"), "Wrong OIDC seed identity")
+    require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(f"arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/"), "Wrong OIDC seed identity")
     doc = json.loads(session_policy(os.environ.get('WRITE_PROBE') == 'true'))
     Path("seed-policy-review.json").write_text(json.dumps({"roleArn": BOOTSTRAP, "sha256": digest(doc), "document": doc, "capOnly": True}, indent=2))
     Path("seed-oidc-identity.json").write_text(json.dumps(identity, indent=2))

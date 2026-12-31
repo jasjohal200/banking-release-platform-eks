@@ -120,7 +120,7 @@ def main():
         if role["Arn"] != values[field]:
             raise ValueError("Access role ARN mismatch.")
         if field in {"deployer_role_arn", "prod_deployer_role_arn"}:
-            expected = "repo:earlier-contributor@150286776/BankingReleasePlatform-AWS-EKS@1413860979:environment:" + ("dev" if field == "deployer_role_arn" else "prod")
+            expected = "repo:jasjohal200@<GITHUB_OWNER_ID>/banking-release-platform-eks@<GITHUB_REPO_ID>:environment:" + ("dev" if field == "deployer_role_arn" else "prod")
             trust = role["AssumeRolePolicyDocument"]["Statement"]
             if not any(s.get("Effect") == "Allow" and s.get("Action") == "sts:AssumeRoleWithWebIdentity" and
                 s.get("Principal", {}).get("Federated") == f"arn:aws:iam::{values['expected_account_id']}:oidc-provider/token.actions.githubusercontent.com" and

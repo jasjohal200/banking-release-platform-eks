@@ -7,7 +7,7 @@ from pathlib import Path
 
 ACCOUNT = "123456789012"
 REGION = "us-east-2"
-OPERATOR = f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-operator"
+OPERATOR = f"arn:aws:iam::{ACCOUNT}:role/banking-operator"
 
 
 def require(condition, message):
@@ -21,7 +21,7 @@ def command(*args):
 
 def main(stage):
     env = os.environ
-    require(env.get("GITHUB_REPOSITORY") == "earlier-contributor/BankingReleasePlatform-AWS-EKS" and
+    require(env.get("GITHUB_REPOSITORY") == "jasjohal200/banking-release-platform-eks" and
             env.get("GITHUB_REF") == "refs/heads/dev" and env.get("AWS_REGION") == REGION and
             env.get("AWS_ACCOUNT_ID") == ACCOUNT and env.get("BANKING_OPERATOR_ROLE_ARN") == OPERATOR,
             "Wrong project/branch/account/operator")
@@ -31,7 +31,7 @@ def main(stage):
             "Only the verified Banking cluster may be configured")
     identity = command("aws", "sts", "get-caller-identity")
     require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(
-        f"arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-banking-operator/"), "Wrong OIDC role")
+        f"arn:aws:sts::{ACCOUNT}:assumed-role/banking-operator/"), "Wrong OIDC role")
     cluster = command("aws", "eks", "describe-cluster", "--name", "banking-dev", "--region", REGION)["cluster"]
     require(cluster.get("status") == "ACTIVE" and cluster.get("endpoint") == outputs["cluster_endpoint"]["value"],
             "EKS endpoint/status changed")

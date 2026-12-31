@@ -11,8 +11,8 @@ import subprocess
 
 ACCOUNT = "123456789012"
 REGION = "us-east-2"
-PREFIX = "repo:earlier-contributor@150286776/BankingReleasePlatform-AWS-EKS@1413860979:environment:"
-ROLES = {env: "example-cloud-Earlier Contributor-cloudops-deploy-" + env for env in ("dev", "prod")}
+PREFIX = "repo:jasjohal200@<GITHUB_OWNER_ID>/banking-release-platform-eks@<GITHUB_REPO_ID>:environment:"
+ROLES = {env: "cloudops-deploy-" + env for env in ("dev", "prod")}
 
 
 def read(service, operation, *args, profile=None):
@@ -113,8 +113,8 @@ def collect(profile=None, call=read):
                                "review": review}
     report["prerequisiteRoles"] = {}
     for name in [
-        "example-cloud-Earlier Contributor-banking-eks-cluster", "example-cloud-Earlier Contributor-banking-fargate-execution",
-        "example-cloud-Earlier Contributor-banking-flow-logs", "AWSServiceRoleForAmazonEKS", "AWSServiceRoleForAmazonEKSForFargate"]:
+        "banking-eks-cluster", "banking-fargate-execution",
+        "banking-flow-logs", "AWSServiceRoleForAmazonEKS", "AWSServiceRoleForAmazonEKSForFargate"]:
         response = aws("iam", "get-role", "--role-name", name)
         names = aws("iam", "list-role-policies", "--role-name", name)
         attached = aws("iam", "list-attached-role-policies", "--role-name", name)

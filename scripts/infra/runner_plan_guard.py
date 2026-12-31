@@ -25,7 +25,7 @@ def review(plan):
         if address == "aws_codebuild_project.runner":
             if after.get("name") != "banking-release-deployer" or after.get("project_visibility") != "PRIVATE":
                 raise ValueError("Runner project name/visibility differs")
-        if address == "aws_iam_role.runner" and after.get("name") != "example-cloud-Earlier Contributor-banking-codebuild-runner":
+        if address == "aws_iam_role.runner" and after.get("name") != "banking-codebuild-runner":
             raise ValueError("Runner service role differs")
         changes.append({"address": address, "actions": actions})
     if {row["address"] for row in changes} != ALLOWED:

@@ -18,10 +18,10 @@ from cleanup_guard import aws, rows
 KEY = "banking-release-platform/shared/runtime-prerequisites/terraform.tfstate"
 ROOT = "infra/runtime-prerequisites"
 NAMES = {"dev": "BankingReleasePlatformPhase6Session", "prod": "BankingReleasePlatformPhase6ProdSession"}
-TAGS = {"Project": "BankingReleasePlatform", "ManagedBy": "Terraform", "Owner": "EarlierContributor"}
-CONTROLLER = f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-alb-controller"
+TAGS = {"Project": "BankingReleasePlatform", "ManagedBy": "Terraform", "Owner": "JasJohal"}
+CONTROLLER = f"arn:aws:iam::{ACCOUNT}:role/banking-alb-controller"
 CONTROLLER_POLICY = json.loads((Path(__file__).resolve().parents[2] / "iam/phase3/aws-load-balancer-controller-v2.14.1.json").read_text())
-FARGATE = f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-fargate-execution"
+FARGATE = f"arn:aws:iam::{ACCOUNT}:role/banking-fargate-execution"
 
 
 def fargate_log_policy():
@@ -42,7 +42,7 @@ def controller_trust(issuer):
 
 
 def role(env):
-    return f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-rds-monitoring" + ("-prod" if env == "prod" else "")
+    return f"arn:aws:iam::{ACCOUNT}:role/banking-rds-monitoring" + ("-prod" if env == "prod" else "")
 
 
 def topic(env):
@@ -54,7 +54,7 @@ def policy(env):
 
 
 def payment_role(env):
-    return f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-payment-runtime-{env}"
+    return f"arn:aws:iam::{ACCOUNT}:role/banking-payment-runtime-{env}"
 
 
 def backend():
@@ -63,7 +63,7 @@ def backend():
 
 
 def configuration(env):
-    require(env.get("GITHUB_REPOSITORY") == "earlier-contributor/BankingReleasePlatform-AWS-EKS" and
+    require(env.get("GITHUB_REPOSITORY") == "jasjohal200/banking-release-platform-eks" and
             env.get("GITHUB_REF") == "refs/heads/dev" and env.get("AWS_OPERATIONS_ENABLED") == "true" and
             env.get("BOOTSTRAP_STATE_READY") == "true" and env.get("CLEANUP_ENABLED") != "true", "Reviewed creation only")
     require(env.get("ROLE_ARN") == BOOTSTRAP and env.get("AWS_EXPECTED_ACCOUNT_ID") == ACCOUNT and
@@ -127,12 +127,12 @@ def read_state():
 def live(config):
     identity = aws("sts", "get-caller-identity")
     require(identity.get("Account") == ACCOUNT and identity.get("Arn", "").startswith(
-        f"arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/"), "Wrong OIDC session")
+        f"arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/"), "Wrong OIDC session")
     from runtime_foundation import read_state as foundation_state, existing_outputs
     from network_seed import load_state as network_state, existing_seed
     actual_foundation = existing_outputs(foundation_state())
     require(actual_foundation and actual_foundation["kms_key_arn"]["value"] == config["kms_key_arn"], "Foundation changed")
-    network = existing_seed(network_state(), {"owner": "EarlierContributor", "vpc_cidr": "10.70.0.0/16"})
+    network = existing_seed(network_state(), {"owner": "JasJohal", "vpc_cidr": "10.70.0.0/16"})
     require(network and network["vpc_id"] == config["vpc_id"], "Network changed")
     cluster = aws("eks", "describe-cluster", "--name", "banking-dev")["cluster"]
     require(cluster.get("status") == "ACTIVE" and cluster["resourcesVpcConfig"]["vpcId"] == config["vpc_id"] and
@@ -148,7 +148,7 @@ def preflight(config):
         # A pre-existing same-name resource without our native state is never adopted.
         fargate = aws("iam", "get-role", "--role-name", FARGATE.split("/")[-1])["Role"]
         require(fargate["Arn"] == FARGATE and fargate.get("PermissionsBoundary", {}).get("PermissionsBoundaryArn") ==
-                f"arn:aws:iam::{ACCOUNT}:policy/example-cloud-Earlier Contributor-banking-service-boundary",
+                f"arn:aws:iam::{ACCOUNT}:policy/banking-service-boundary",
                 "Fargate execution role/boundary changed")
         require("BankingFargateApplicationLogs" not in
                 aws("iam", "list-role-policies", "--role-name", FARGATE.split("/")[-1])["PolicyNames"],
@@ -253,7 +253,7 @@ def session_policy(write=False):
             dict(Effect="Allow", Action="s3:GetObject", Resource=bucket + "/banking-release-platform/*/terraform.tfstate"),
             dict(Effect="Allow", Action=["s3:GetObject", "s3:PutObject", "s3:DeleteObject"], Resource=state + ".tflock")]
     if write:
-        resources = [f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-*",
+        resources = [f"arn:aws:iam::{ACCOUNT}:role/banking-*",
                      f"arn:aws:iam::{ACCOUNT}:policy/BankingReleasePlatformPhase6*Session",
                      f"arn:aws:sns:{REGION}:{ACCOUNT}:banking-*-alerts",
                      f"arn:aws:sqs:{REGION}:{ACCOUNT}:banking-*-alerts"]

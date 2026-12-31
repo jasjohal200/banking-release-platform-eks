@@ -9,7 +9,7 @@ if __name__ == "__main__":
             "ALB absence check belongs to protected application cleanup")
     identity = aws("sts", "get-caller-identity")
     require(identity["Account"] == "123456789012" and
-            "assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/" in identity["Arn"],
+            "assumed-role/cloudops-bootstrap/" in identity["Arn"],
             "Only Banking bootstrap may inspect live project ALBs")
     for lb in aws("elbv2", "describe-load-balancers")["LoadBalancers"]:
         tags = aws("elbv2", "describe-tags", "--resource-arns", lb["LoadBalancerArn"])["TagDescriptions"][0]["Tags"]

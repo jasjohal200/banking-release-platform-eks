@@ -11,10 +11,10 @@ import subprocess
 import tempfile
 
 KEY = 'banking-release-platform/shared/runtime-foundation/terraform.tfstate'
-OPERATOR = f'arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-operator'
+OPERATOR = f'arn:aws:iam::{ACCOUNT}:role/banking-operator'
 ALIAS = 'alias/banking-release-platform-runtime'
 FOLDER = Path(__file__).resolve().parents[2] / 'iam/runtime-foundation'
-TAGS = dict(Project='BankingReleasePlatform', Environment='shared', ManagedBy='Terraform', Owner='EarlierContributor', Purpose='CloudEngineerTraining', Component='runtime-foundation')
+TAGS = dict(Project='BankingReleasePlatform', Environment='shared', ManagedBy='Terraform', Owner='JasJohal', Purpose='CloudEngineerTraining', Component='runtime-foundation')
 
 
 def document(name):
@@ -22,7 +22,7 @@ def document(name):
 
 
 def configuration(env):
-    require(env.get('GITHUB_REPOSITORY') == 'earlier-contributor/BankingReleasePlatform-AWS-EKS' and env.get('GITHUB_REF') == 'refs/heads/dev', 'Reviewed Banking/dev only')
+    require(env.get('GITHUB_REPOSITORY') == 'jasjohal200/banking-release-platform-eks' and env.get('GITHUB_REF') == 'refs/heads/dev', 'Reviewed Banking/dev only')
     require(env.get('RUNTIME_FOUNDATION_ENABLED') == env.get('AWS_OPERATIONS_ENABLED') == env.get('BOOTSTRAP_STATE_READY') == 'true' and env.get('CLEANUP_ENABLED') != 'true', 'Explicit creation window and completed backend required')
     require(env.get('ROLE_ARN') == BOOTSTRAP and env.get('AWS_EXPECTED_ACCOUNT_ID') == ACCOUNT and env.get('AWS_REGION') == REGION and env.get('TF_STATE_BUCKET') == BUCKET, 'Wrong foundation identity/account/backend')
     require(env.get('OPERATION') in {'plan','apply'}, 'Initial foundation creation only')
@@ -88,7 +88,7 @@ def existing_outputs(state, call=aws):
 def preflight(call=aws, state=None):
     verify_authorization(call)
     identity=call('sts','get-caller-identity')
-    require(identity.get('Account')==ACCOUNT and identity.get('Arn','').startswith(f'arn:aws:sts::{ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/'),'Wrong foundation OIDC session')
+    require(identity.get('Account')==ACCOUNT and identity.get('Arn','').startswith(f'arn:aws:sts::{ACCOUNT}:assumed-role/cloudops-bootstrap/'),'Wrong foundation OIDC session')
     outputs = existing_outputs(read_state() if state is None else state, call)
     if outputs:
         return dict(identity=identity, resume=True, verified=True,

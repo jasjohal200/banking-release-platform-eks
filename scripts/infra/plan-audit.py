@@ -40,7 +40,7 @@ def inventory_addresses():
 
 def common_tags(inputs):
     result = {"Project": "BankingReleasePlatform", "Environment": "dev", "ManagedBy": "Terraform",
-              "Owner": inputs.get("owner", "EarlierContributor"), "Purpose": "CloudEngineerTraining"}
+              "Owner": inputs.get("owner", "JasJohal"), "Purpose": "CloudEngineerTraining"}
     if inputs.get("cost_center") is not None:
         result["CostCenter"] = inputs["cost_center"]
     return result

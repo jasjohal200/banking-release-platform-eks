@@ -5,7 +5,7 @@ import re
 from pathlib import Path
 from guard import STATE_KEY, ROLE_NAMES
 
-CONTROLLER_ROLE = "example-cloud-Earlier Contributor-banking-alb-controller"
+CONTROLLER_ROLE = "banking-alb-controller"
 
 
 def controller_trust(account, region, issuer):
@@ -24,8 +24,8 @@ def controller_trust(account, region, issuer):
     }]}
 
 
-def policies(account, region, bucket, key_arn, issuer=None, role_arns=None, owner="EarlierContributor", cost_center=None, administrator_managed_by="Administrator"):
-    if not re.fullmatch(r"[0-9]{12}", account) or region != "us-east-2" or bucket != "contributor-banking-tfstate-" + account:
+def policies(account, region, bucket, key_arn, issuer=None, role_arns=None, owner="JasJohal", cost_center=None, administrator_managed_by="Administrator"):
+    if not re.fullmatch(r"[0-9]{12}", account) or region != "us-east-2" or bucket != "banking-tfstate-" + account:
         raise ValueError("Use the verified Banking account, Ohio Region and dedicated bucket.")
     if not re.fullmatch(r"arn:aws:kms:us-east-2:" + account + r":key/[a-f0-9-]{36}", key_arn):
         raise ValueError("An administrator must provide the actual approved key ARN.")
@@ -50,7 +50,7 @@ def policies(account, region, bucket, key_arn, issuer=None, role_arns=None, owne
         name: dict(tags, Name=name, Component="logging" if field == "flow_log_role_arn" else "fargate" if field == "fargate_execution_role_arn" else "eks")
         for field, name in ROLE_NAMES.items()}
     files["BankingAdministratorTags.json"].update({
-        "example-cloud-Earlier Contributor-banking-app-deploy-dev":dict(tags, Name="banking-dev-app-deployment",Component="security"),
+        "banking-app-deploy-dev":dict(tags, Name="banking-dev-app-deployment",Component="security"),
         "banking-dev-kms":dict(tags, Name="banking-dev-kms",Component="security")})
     services = {"cluster_role_arn": "eks.amazonaws.com",
                 "fargate_execution_role_arn": "eks-fargate-pods.amazonaws.com",
@@ -113,7 +113,7 @@ if __name__ == "__main__":
     parser.add_argument("--oidc-issuer", help="Only after banking-dev exists; never guess its issuer.")
     parser.add_argument("--cluster-role-arn")
     parser.add_argument("--flow-log-role-arn")
-    parser.add_argument("--owner", default="EarlierContributor")
+    parser.add_argument("--owner", default="JasJohal")
     parser.add_argument("--cost-center", help="Only an actual approved value; otherwise omitted")
     parser.add_argument("--administrator-managed-by", default="Administrator", help="Organization-approved designation for externally managed roles/key; never Terraform")
     parser.add_argument("--output", default="artifacts/phase3-admin")

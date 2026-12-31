@@ -5,14 +5,14 @@ from pathlib import Path
 
 ACCOUNT = "123456789012"
 REGION = "us-east-2"
-BOOTSTRAP = f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-cloudops-bootstrap"
-BOUNDARY = f"arn:aws:iam::{ACCOUNT}:policy/example-cloud-Earlier Contributor-banking-service-boundary"
-BUCKET = f"contributor-banking-tfstate-{ACCOUNT}"
+BOOTSTRAP = f"arn:aws:iam::{ACCOUNT}:role/cloudops-bootstrap"
+BOUNDARY = f"arn:aws:iam::{ACCOUNT}:policy/banking-service-boundary"
+BUCKET = f"banking-tfstate-{ACCOUNT}"
 STATE_KEY = "banking-release-platform/shared/iam-prerequisites/terraform.tfstate"
-ROLE_NAMES = {"cluster": "example-cloud-Earlier Contributor-banking-eks-cluster", "fargate": "example-cloud-Earlier Contributor-banking-fargate-execution", "flow": "example-cloud-Earlier Contributor-banking-flow-logs"}
+ROLE_NAMES = {"cluster": "banking-eks-cluster", "fargate": "banking-fargate-execution", "flow": "banking-flow-logs"}
 ROLE_ARNS = {key: f"arn:aws:iam::{ACCOUNT}:role/{name}" for key, name in ROLE_NAMES.items()}
 ATTACHMENTS = {"cluster": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy", "fargate": "arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy"}
-TAGS = {"Project": "BankingReleasePlatform", "Environment": "shared", "ManagedBy": "Terraform", "Owner": "EarlierContributor", "Purpose": "CloudEngineerTraining", "Component": "service-iam"}
+TAGS = {"Project": "BankingReleasePlatform", "Environment": "shared", "ManagedBy": "Terraform", "Owner": "JasJohal", "Purpose": "CloudEngineerTraining", "Component": "service-iam"}
 PROPOSALS = Path(__file__).resolve().parents[2] / "iam/phase3/proposed"
 
 

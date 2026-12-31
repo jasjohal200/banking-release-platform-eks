@@ -74,7 +74,7 @@ def session_cap(values, policy_arn, environment="dev"):
     allow(["secretsmanager:CreateSecret", "secretsmanager:TagResource", "secretsmanager:DescribeSecret"],
           f"arn:aws:secretsmanager:{REGION}:{ACCOUNT}:secret:rds!db-*", region)
     allow("sns:GetTopicAttributes", values["alert_topic_arn"], region)
-    bucket = f"arn:aws:s3:::contributor-banking-tfstate-{ACCOUNT}"
+    bucket = f"arn:aws:s3:::banking-tfstate-{ACCOUNT}"
     allow(["s3:GetBucket*", "s3:GetEncryptionConfiguration", "s3:GetLifecycleConfiguration"], bucket)
     allow("s3:ListBucket", bucket, {"StringLike":{"s3:prefix":[state_key, state_key+".tflock", "banking-release-platform/_workspaces/*"]}})
     allow(["s3:GetObject", "s3:PutObject"], bucket+"/"+state_key)
