@@ -53,7 +53,7 @@ variable "alert_topic_arn" {
 variable "monitoring_role_arn" {
   type = string
   validation {
-    condition     = can(regex("^arn:aws:iam::123456789012:role/([A-Za-z0-9_+=,.@-]+/)*example-cloud-Earlier Contributor-banking-rds-monitoring-prod$", var.monitoring_role_arn))
+    condition     = can(regex("^arn:aws:iam::123456789012:role/([A-Za-z0-9_+=,.@-]+/)*banking-rds-monitoring-prod$", var.monitoring_role_arn))
     error_message = "Provide the actual approved RDS Enhanced Monitoring service role; never a bootstrap/deployer role."
   }
 }
@@ -63,7 +63,7 @@ variable "cost_center" {
   nullable = true
 }
 locals {
-  tags = merge({ Project = "BankingReleasePlatform", Environment = "prod", Owner = "EarlierContributor", Purpose = "CloudEngineerTraining", ManagedBy = "Terraform" },
+  tags = merge({ Project = "BankingReleasePlatform", Environment = "prod", Owner = "JasJohal", Purpose = "CloudEngineerTraining", ManagedBy = "Terraform" },
   var.cost_center == null ? {} : { CostCenter = var.cost_center })
 }
 data "aws_caller_identity" "current" {}
