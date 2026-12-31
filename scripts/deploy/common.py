@@ -6,7 +6,7 @@ import subprocess
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REPOSITORY = "earlier-contributor/BankingReleasePlatform-AWS-EKS"
+REPOSITORY = "jasjohal200/banking-release-platform-eks"
 ROUTES = {"dev": "dev", "stage": "stage", "uat": "uat", "prod": "main"}
 PREVIOUS = {"stage": "dev", "uat": "stage", "prod": "uat"}
 DIGEST = re.compile(r"sha256:[a-f0-9]{64}")
@@ -66,7 +66,7 @@ def runtime_values(environment):
             "persistence": {"enabled": True, "accountSecretName": "banking-account-db",
                             "paymentSecretName": "banking-payment-db", "caConfigMapName": "banking-rds-ca"},
             "messaging": {"enabled": True, "approved": True,
-                          "roleArn": f"arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-payment-runtime-{environment}",
+                          "roleArn": f"arn:aws:iam::123456789012:role/banking-payment-runtime-{environment}",
                           "queueUrl": queue, "deadLetterQueueUrl": queue + "-dlq"},
             "monitoring": {"scrape": True},
         }
@@ -79,7 +79,7 @@ def runtime_values(environment):
         settings = values["messaging"]
         prefix = f"https://sqs.us-east-2.amazonaws.com/123456789012/banking-{environment}-payments"
         if (settings.get("approved") is not True or values.get("persistence", {}).get("enabled") is not True or
-                settings.get("roleArn") != f"arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-payment-runtime-{environment}" or
+                settings.get("roleArn") != f"arn:aws:iam::123456789012:role/banking-payment-runtime-{environment}" or
                 settings.get("queueUrl") != prefix or settings.get("deadLetterQueueUrl") != prefix + "-dlq"):
             raise ValueError("Messaging must use the approved namespace-specific runtime role and queues")
     return values
