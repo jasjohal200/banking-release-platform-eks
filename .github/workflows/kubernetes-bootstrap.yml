@@ -38,7 +38,7 @@ jobs:
     env:
       AWS_REGION: ${{ vars.AWS_REGION }}
       AWS_ACCOUNT_ID: ${{ vars.AWS_EXPECTED_ACCOUNT_ID }}
-      BANKING_OPERATOR_ROLE_ARN: arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-operator
+      BANKING_OPERATOR_ROLE_ARN: arn:aws:iam::123456789012:role/banking-operator
       PLATFORM_INTERFACE_JSON: ${{ inputs.platform_interface_json }}
       RUNTIME_INTERFACE_JSON: ${{ inputs.runtime_interface_json }}
       DEV_DATA_INTERFACE_JSON: ${{ inputs.dev_data_interface_json }}
@@ -59,7 +59,7 @@ jobs:
         run: python scripts/infra/operator_cap.py
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-operator
+          role-to-assume: arn:aws:iam::123456789012:role/banking-operator
           aws-region: ${{ vars.AWS_REGION }}
           allowed-account-ids: ${{ vars.AWS_EXPECTED_ACCOUNT_ID }}
           audience: sts.amazonaws.com

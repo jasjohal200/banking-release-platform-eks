@@ -234,7 +234,7 @@ jobs:
       - run: python scripts/deploy/install-tools.py
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-operator
+          role-to-assume: arn:aws:iam::123456789012:role/banking-operator
           aws-region: ${{ vars.AWS_REGION }}
           allowed-account-ids: ${{ vars.AWS_EXPECTED_ACCOUNT_ID }}
           audience: sts.amazonaws.com
@@ -303,7 +303,7 @@ jobs:
           path: reviewed
       - uses: aws-actions/configure-aws-credentials@e1253824e5c10ff9df46874f81ed3ec929e19cfd # v6.3.0
         with:
-          role-to-assume: arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-operator
+          role-to-assume: arn:aws:iam::123456789012:role/banking-operator
           aws-region: ${{ vars.AWS_REGION }}
           allowed-account-ids: ${{ vars.AWS_EXPECTED_ACCOUNT_ID }}
           audience: sts.amazonaws.com
