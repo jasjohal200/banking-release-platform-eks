@@ -22,9 +22,9 @@ variables {
   kms_key_arn               = "arn:aws:kms:us-east-2:123456789012:key/11111111-2222-3333-4444-555555555555"
   engine_version            = "17.6"
   instance_class            = "db.t4g.micro"
-  monitoring_role_arn       = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-rds-monitoring"
+  monitoring_role_arn       = "arn:aws:iam::123456789012:role/banking-rds-monitoring"
   alert_topic_arn           = "arn:aws:sns:us-east-2:123456789012:banking-dev-synthetic-alerts"
-  tags                      = { Project = "BankingReleasePlatform", Environment = "dev", ManagedBy = "Terraform", Owner = "EarlierContributor", Purpose = "CloudEngineerTraining" }
+  tags                      = { Project = "BankingReleasePlatform", Environment = "dev", ManagedBy = "Terraform", Owner = "JasJohal", Purpose = "CloudEngineerTraining" }
 }
 run "database_private_tls_secrets_and_recovery" {
   command = apply
