@@ -20,7 +20,7 @@ class RunnerTests(unittest.TestCase):
         connection = f"arn:aws:codeconnections:{REGION}:{ACCOUNT}:connection/12345678-1234-1234-1234-123456789012"
         outputs = {"cluster_name": {"value": "banking-dev"}, "application_subnet_ids": {"value": ["subnet-a", "subnet-b"]},
                    "vpc_id": {"value": "vpc-approved"}}
-        return {"GITHUB_REPOSITORY": "earlier-contributor/BankingReleasePlatform-AWS-EKS", "GITHUB_REF": "refs/heads/dev",
+        return {"GITHUB_REPOSITORY": "jasjohal200/banking-release-platform-eks", "GITHUB_REF": "refs/heads/dev",
                 "AWS_OPERATIONS_ENABLED": "true", "CLEANUP_ENABLED": "false", "AWS_EXPECTED_ACCOUNT_ID": ACCOUNT,
                 "AWS_REGION": REGION, "TF_STATE_BUCKET": BUCKET, "ROLE_ARN": BOOTSTRAP,
                 "CODEBUILD_GITHUB_CONNECTION_ARN": connection,
@@ -40,7 +40,7 @@ class RunnerTests(unittest.TestCase):
         rows = [{"mode": "managed", "address": address, "change": {"actions": ["create"],
                  "after": ({"name": "banking-release-deployer", "project_visibility": "PRIVATE"}
                            if address == "aws_codebuild_project.runner" else
-                           {"name": "example-cloud-Earlier Contributor-banking-codebuild-runner"}
+                           {"name": "banking-codebuild-runner"}
                            if address == "aws_iam_role.runner" else {})}}
                 for address in runner_plan_guard.ALLOWED]
         plan = {"resource_changes": rows}
@@ -60,7 +60,7 @@ class RunnerTests(unittest.TestCase):
 
 class FullCleanupTests(unittest.TestCase):
     def setup(self, target="runner"):
-        return {"GITHUB_REPOSITORY": "earlier-contributor/BankingReleasePlatform-AWS-EKS",
+        return {"GITHUB_REPOSITORY": "jasjohal200/banking-release-platform-eks",
                 "GITHUB_REF": "refs/heads/dev", "CLEANUP_ENABLED": "true", "AWS_OPERATIONS_ENABLED": "false",
                 "ROLE_ARN": BOOTSTRAP, "AWS_EXPECTED_ACCOUNT_ID": ACCOUNT, "AWS_REGION": REGION,
                 "TF_STATE_BUCKET": BUCKET, "TARGET": target, "OPERATION": "plan",
@@ -97,7 +97,7 @@ class FullCleanupTests(unittest.TestCase):
             if address == "aws_codebuild_project.runner":
                 value.update(name="banking-release-deployer", project_visibility="PRIVATE")
             if address == "aws_iam_role.runner":
-                value["arn"] = f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-banking-codebuild-runner"
+                value["arn"] = f"arn:aws:iam::{ACCOUNT}:role/banking-codebuild-runner"
             resources.append({"mode": "managed", "type": kind, "name": name,
                               "instances": [{"attributes": value}]})
         state = {"lineage": "lineage", "serial": 1, "resources": resources}

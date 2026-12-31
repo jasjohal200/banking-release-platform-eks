@@ -40,7 +40,7 @@ class FoundationTests(unittest.TestCase):
 
     def test_existing_operator_is_not_adopted_and_access_denial_is_not_absence(self):
         def call(service,operation,*args,**kwargs):
-            if operation=='get-caller-identity':return dict(Account=f.ACCOUNT,Arn=f'arn:aws:sts::{f.ACCOUNT}:assumed-role/example-cloud-Earlier Contributor-cloudops-bootstrap/test')
+            if operation=='get-caller-identity':return dict(Account=f.ACCOUNT,Arn=f'arn:aws:sts::{f.ACCOUNT}:assumed-role/cloudops-bootstrap/test')
             if operation=='get-role':return dict(Role={'Arn':f.OPERATOR})
             raise AssertionError(operation)
         with patch('runtime_foundation.verify_authorization'),self.assertRaisesRegex(ValueError,'already exists'):f.preflight(call, state={})

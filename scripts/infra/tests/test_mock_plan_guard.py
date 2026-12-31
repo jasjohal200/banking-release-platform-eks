@@ -34,7 +34,7 @@ class MockPlanGuardTests(unittest.TestCase):
         cls.inputs = {field: f"arn:aws:iam::{account}:role/{name}" for field, name in ROLE_NAMES.items()}
         cls.inputs.update(operator_role_arn=f"arn:aws:iam::{account}:role/test-operator",
             deployer_role_arn=f"arn:aws:iam::{account}:role/test-deployer",
-            prod_deployer_role_arn=f"arn:aws:iam::{account}:role/test-prod-deployer", owner="EarlierContributor",
+            prod_deployer_role_arn=f"arn:aws:iam::{account}:role/test-prod-deployer", owner="JasJohal",
             kms_key_arn=f"arn:aws:kms:us-east-2:{account}:key/11111111-2222-4333-8444-555555555555",
             endpoint_cidrs=["203.0.113.10/32"], availability_zones=["us-east-2a", "us-east-2b"],
             kubernetes_version="1.36", addon_versions={n:"v1.0.0-eksbuild.1" for n in ("coredns", "metrics-server")})

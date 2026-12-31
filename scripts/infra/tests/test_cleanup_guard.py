@@ -14,7 +14,7 @@ from iam_contract import ACCOUNT, REGION, BOOTSTRAP, BUCKET, BOUNDARY, ROLE_ARNS
 class CleanupTests(unittest.TestCase):
     def setUp(self):
         self.seed = dict(account=ACCOUNT, region=REGION, state_key='banking-release-platform/dev/platform/terraform.tfstate', vpc_id='vpc-0123456789abcdef0', default_security_group_id='sg-0123456789abcdef0')
-        self.env = dict(GITHUB_REPOSITORY='earlier-contributor/BankingReleasePlatform-AWS-EKS', GITHUB_REF='refs/heads/dev', CLEANUP_ENABLED='true', AWS_OPERATIONS_ENABLED='false', ROLE_ARN=BOOTSTRAP, AWS_EXPECTED_ACCOUNT_ID=ACCOUNT, AWS_REGION=REGION, TF_STATE_BUCKET=BUCKET, TARGET='vpc-seed', OPERATION='plan', GITHUB_RUN_ID='42', GITHUB_RUN_ATTEMPT='1', NETWORK_SEED_REVIEW_JSON=json.dumps(self.seed))
+        self.env = dict(GITHUB_REPOSITORY='jasjohal200/banking-release-platform-eks', GITHUB_REF='refs/heads/dev', CLEANUP_ENABLED='true', AWS_OPERATIONS_ENABLED='false', ROLE_ARN=BOOTSTRAP, AWS_EXPECTED_ACCOUNT_ID=ACCOUNT, AWS_REGION=REGION, TF_STATE_BUCKET=BUCKET, TARGET='vpc-seed', OPERATION='plan', GITHUB_RUN_ID='42', GITHUB_RUN_ATTEMPT='1', NETWORK_SEED_REVIEW_JSON=json.dumps(self.seed))
         self.config = inputs(self.env)
         self.state = dict(lineage='actual-lineage', serial=2, resources=[
             dict(mode='managed', type='terraform_data', name='prerequisites', instances=[dict(attributes=dict(id='local-id'))]),

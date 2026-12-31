@@ -10,7 +10,7 @@ from iam_contract import ACCOUNT, REGION
 
 class PipelineTests(unittest.TestCase):
     def test_dispatch_requires_owner_scope_and_separates_creation_from_cleanup(self):
-        env = dict(GITHUB_REPOSITORY='earlier-contributor/BankingReleasePlatform-AWS-EKS',
+        env = dict(GITHUB_REPOSITORY='jasjohal200/banking-release-platform-eks',
             GITHUB_REF='refs/heads/dev', GITHUB_EVENT_NAME='workflow_dispatch',
             AWS_OPERATIONS_ENABLED='true', CLEANUP_ENABLED='false',
             OPERATION='apply', TARGET='project', APPROVAL='APPLY-REVIEWED-BANKING-PROJECT')

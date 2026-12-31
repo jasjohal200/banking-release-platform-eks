@@ -49,7 +49,7 @@ class PolicyPublisherTests(unittest.TestCase):
                 self.assertEqual(set(writes[0]['Resource']), {v[0] for v in POLICIES.values()})
 
     def test_creation_window_rejects_cleanup_or_wrong_role(self):
-        env = dict(GITHUB_REPOSITORY='earlier-contributor/BankingReleasePlatform-AWS-EKS', GITHUB_REF='refs/heads/dev', POLICY_PUBLISH_ENABLED='true', AWS_OPERATIONS_ENABLED='true', CLEANUP_ENABLED='false', BOOTSTRAP_STATE_READY='true', ROLE_ARN=BOOTSTRAP, AWS_EXPECTED_ACCOUNT_ID=ACCOUNT, AWS_REGION=REGION, TF_STATE_BUCKET=BUCKET, OPERATION='plan')
+        env = dict(GITHUB_REPOSITORY='jasjohal200/banking-release-platform-eks', GITHUB_REF='refs/heads/dev', POLICY_PUBLISH_ENABLED='true', AWS_OPERATIONS_ENABLED='true', CLEANUP_ENABLED='false', BOOTSTRAP_STATE_READY='true', ROLE_ARN=BOOTSTRAP, AWS_EXPECTED_ACCOUNT_ID=ACCOUNT, AWS_REGION=REGION, TF_STATE_BUCKET=BUCKET, OPERATION='plan')
         configuration(env)
         for change in [dict(CLEANUP_ENABLED='true'), dict(ROLE_ARN='other'), dict(GITHUB_REF='refs/heads/infra'), dict(OPERATION='apply', APPROVAL='')]:
             with self.subTest(change=change), self.assertRaises(ValueError): configuration(dict(env, **change))

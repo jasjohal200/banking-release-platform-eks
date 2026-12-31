@@ -20,15 +20,15 @@ import yaml
 def values():
     return {"vpc_id":"vpc-0123456789abcdef0", "database_subnet_ids":["subnet-0123456789abcdef0","subnet-1123456789abcdef0"],
         "cluster_security_group_id":"sg-0123456789abcdef0", "kms_key_arn":"arn:aws:kms:us-east-2:123456789012:key/11111111-2222-3333-4444-555555555555",
-        "engine_version":"17.6", "instance_class":"db.t4g.micro", "monitoring_role_arn":"arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-rds-monitoring",
+        "engine_version":"17.6", "instance_class":"db.t4g.micro", "monitoring_role_arn":"arn:aws:iam::123456789012:role/banking-rds-monitoring",
         "alert_topic_arn":"arn:aws:sns:us-east-2:123456789012:banking-dev-synthetic-alerts"}
 
 
 def environment():
-    return {"GITHUB_REPOSITORY":"earlier-contributor/BankingReleasePlatform-AWS-EKS", "GITHUB_REF":"refs/heads/dev",
+    return {"GITHUB_REPOSITORY":"jasjohal200/banking-release-platform-eks", "GITHUB_REF":"refs/heads/dev",
         "AWS_OPERATIONS_ENABLED":"true", "DATA_OPERATIONS_ENABLED":"true", "BOOTSTRAP_STATE_READY":"true",
-        "AWS_EXPECTED_ACCOUNT_ID":guard.ACCOUNT, "AWS_REGION":guard.REGION, "TF_STATE_BUCKET":"contributor-banking-tfstate-"+guard.ACCOUNT,
-        "ROLE_ARN":"arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-bootstrap",
+        "AWS_EXPECTED_ACCOUNT_ID":guard.ACCOUNT, "AWS_REGION":guard.REGION, "TF_STATE_BUCKET":"banking-tfstate-"+guard.ACCOUNT,
+        "ROLE_ARN":"arn:aws:iam::123456789012:role/cloudops-bootstrap",
         "OPERATION":"plan", "DATA_INPUTS_JSON":json.dumps(values()),
         "DATA_SESSION_POLICY_ARN":"arn:aws:iam::123456789012:policy/BankingReleasePlatformPhase6Session", "DATA_SESSION_POLICY_SHA256":"a"*64}
 
@@ -44,7 +44,7 @@ def review():
 class DataSafetyTests(unittest.TestCase):
     def test_data_provisioning_rejects_an_application_identity(self):
         with self.assertRaisesRegex(ValueError, "single protected bootstrap"):
-            guard.configuration(dict(environment(), ROLE_ARN="arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-deploy-dev"))
+            guard.configuration(dict(environment(), ROLE_ARN="arn:aws:iam::123456789012:role/cloudops-deploy-dev"))
 
     def test_post_apply_rejects_extra_db_group_before_claiming_isolation(self):
         # AWS-style metadata from a private DB can still carry a second open SG.

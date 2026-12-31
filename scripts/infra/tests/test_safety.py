@@ -21,9 +21,9 @@ def fixture():
                   deployer_role_arn=f"arn:aws:iam::{account}:role/deployer",
                   prod_deployer_role_arn=f"arn:aws:iam::{account}:role/prod-deployer",
                   kms_key_arn=f"arn:aws:kms:us-east-2:{account}:key/00000000-0000-0000-0000-000000000000")
-    return dict(ROLE_ARN="arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-bootstrap", IAM_PREREQUISITES_READY="true", IAM_BOUNDARY_POLICY_SHA256="a"*64, GITHUB_REF="refs/heads/dev", AWS_OPERATIONS_ENABLED="true", BOOTSTRAP_STATE_READY="true",
+    return dict(ROLE_ARN="arn:aws:iam::123456789012:role/cloudops-bootstrap", IAM_PREREQUISITES_READY="true", IAM_BOUNDARY_POLICY_SHA256="a"*64, GITHUB_REF="refs/heads/dev", AWS_OPERATIONS_ENABLED="true", BOOTSTRAP_STATE_READY="true",
                 OPERATION="plan", AWS_EXPECTED_ACCOUNT_ID=account, AWS_REGION="us-east-2",
-                TF_STATE_BUCKET="contributor-banking-tfstate-" + account, PLATFORM_INPUTS_JSON=json.dumps(inputs))
+                TF_STATE_BUCKET="banking-tfstate-" + account, PLATFORM_INPUTS_JSON=json.dumps(inputs))
 
 
 class SafetyTests(unittest.TestCase):
@@ -168,7 +168,7 @@ class SafetyTests(unittest.TestCase):
         values = configuration(fixture())
         files = admin.policies(values["expected_account_id"], "us-east-2", values["state_bucket_name"], values["kms_key_arn"])
         policy = files[ROLE_NAMES["fargate_execution_role_arn"] + "-trust.json"]
-        role = {"Arn": values["fargate_execution_role_arn"], "AssumeRolePolicyDocument": policy, "PermissionsBoundary": {"PermissionsBoundaryArn": "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary"}}
+        role = {"Arn": values["fargate_execution_role_arn"], "AssumeRolePolicyDocument": policy, "PermissionsBoundary": {"PermissionsBoundaryArn": "arn:aws:iam::123456789012:policy/banking-service-boundary"}}
         verify_service_role("fargate_execution_role_arn", role, values)
         invalid = copy.deepcopy(role)
         invalid["AssumeRolePolicyDocument"]["Statement"][0]["Condition"]["ArnLike"]["aws:SourceArn"] = "*"

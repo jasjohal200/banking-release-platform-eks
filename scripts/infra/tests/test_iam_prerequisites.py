@@ -19,7 +19,7 @@ from platform_caps import review, verify
 def env():
     boundary = json.loads((ROOT / "iam/provisioning/proposed/BankingServicePermissionsBoundary.json").read_text())
     return dict(GITHUB_REF="refs/heads/dev", IAM_PREREQUISITES_ENABLED="true", BOOTSTRAP_STATE_READY="true", ROLE_ARN=BOOTSTRAP,
-        AWS_REGION="us-east-2", AWS_EXPECTED_ACCOUNT_ID=ACCOUNT, TF_STATE_BUCKET="contributor-banking-tfstate-" + ACCOUNT,
+        AWS_REGION="us-east-2", AWS_EXPECTED_ACCOUNT_ID=ACCOUNT, TF_STATE_BUCKET="banking-tfstate-" + ACCOUNT,
         IAM_BOUNDARY_POLICY_SHA256=digest(boundary), OPERATION="plan")
 
 
@@ -59,7 +59,7 @@ class IamPlanTests(unittest.TestCase):
 
     def test_trust_role_name_boundary_and_attachment_escalation_rejected(self):
         role_address = 'aws_iam_role.service["cluster"]'
-        for field, value in (("name", "example-cloud-Earlier Contributor-retail-admin"), ("permissions_boundary", None), ("path", "/unreviewed/"), ("assume_role_policy", json.dumps({"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": BOOTSTRAP}, "Action": "sts:AssumeRole"}]}))):
+        for field, value in (("name", "retail-admin"), ("permissions_boundary", None), ("path", "/unreviewed/"), ("assume_role_policy", json.dumps({"Version": "2012-10-17", "Statement": [{"Effect": "Allow", "Principal": {"AWS": BOOTSTRAP}, "Action": "sts:AssumeRole"}]}))):
             plan = copy.deepcopy(self.plan)
             next(r for r in plan["resource_changes"] if r["address"] == role_address)["change"]["after"][field] = value
             with self.subTest(field=field), self.assertRaises(ValueError):
@@ -164,7 +164,7 @@ class PolicyTests(unittest.TestCase):
         from test_safety import fixture
         values = fixture()
         inputs = json.loads(values['PLATFORM_INPUTS_JSON'])
-        inputs.update(deployer_role_arn=f'arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-cloudops-deploy-dev', prod_deployer_role_arn=f'arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-cloudops-deploy-prod')
+        inputs.update(deployer_role_arn=f'arn:aws:iam::{ACCOUNT}:role/cloudops-deploy-dev', prod_deployer_role_arn=f'arn:aws:iam::{ACCOUNT}:role/cloudops-deploy-prod')
         values['PLATFORM_INPUTS_JSON'] = json.dumps(inputs)
         docs = [json.loads(json.dumps(generate(key=inputs['kms_key_arn'], sg="sg-0123456789abcdef0")[f"BankingTerraformProvisioner-Platform-{i}.json"]).replace(f"arn:aws:iam::{ACCOUNT}:role/__APPROVED_OPERATOR_ROLE__", inputs['operator_role_arn'])) for i in (1, 2, 3)]
         rows = [{"arn": f"arn:aws:iam::{ACCOUNT}:policy/BankingTerraformProvisioner-Platform-{i}", "sha256": digest(doc)} for i, doc in enumerate(docs, 1)]
@@ -243,7 +243,7 @@ class BootstrapAuditTests(unittest.TestCase):
         self.assertNotIn("matchesReviewedProposal", result)
 
     def test_retail_allow_cannot_authorize_banking_role_creation(self):
-        report = {"inlinePolicies": {"original": {"PolicyDocument": {"Statement": [{"Effect": "Allow", "Action": ["iam:CreateRole"], "Resource": f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-retail-*"}]}}}, "managedPoliciesIncludingBoundary": {}}
+        report = {"inlinePolicies": {"original": {"PolicyDocument": {"Statement": [{"Effect": "Allow", "Action": ["iam:CreateRole"], "Resource": f"arn:aws:iam::{ACCOUNT}:role/retail-*"}]}}}, "managedPoliciesIncludingBoundary": {}}
         result = self.audit.candidate_grants(report, "iam:CreateRole", ROLE_ARNS["cluster"])
         self.assertEqual(result["matchingAllowStatements"], [])
         self.assertFalse(result["effectiveAuthorizationProven"])
