@@ -15,12 +15,12 @@ tests:
       - eval_time: 1m
         alertname: BankingStorageUnavailable
         exp_alerts:
-          - exp_labels: {job: banking-payment, severity: critical, owner: EarlierContributor}
+          - exp_labels: {job: banking-payment, severity: critical, owner: JasJohal}
             exp_annotations: {summary: "A Banking API reports unavailable storage", runbook: "docs/deployment/INCIDENTS.md"}
       - eval_time: 1m
         alertname: BankingOutboxDead
         exp_alerts:
-          - exp_labels: {severity: critical, owner: EarlierContributor}
+          - exp_labels: {severity: critical, owner: JasJohal}
             exp_annotations: {summary: "Retained outbox events require operator recovery", runbook: "docs/deployment/INCIDENTS.md"}
       - eval_time: 1m
         alertname: BankingMetricsMissing
