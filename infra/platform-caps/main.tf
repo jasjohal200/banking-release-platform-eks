@@ -16,7 +16,7 @@ variable "documents" { type = map(string) }
 variable "bindings" { type = map(string) }
 locals {
   names = toset([for i in [1, 2, 3] : "BankingTerraformProvisioner-Platform-${i}"])
-  tags  = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "EarlierContributor", Purpose = "CloudEngineerTraining", Component = "platform-caps" }
+  tags  = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "JasJohal", Purpose = "CloudEngineerTraining", Component = "platform-caps" }
 }
 data "aws_caller_identity" "current" {}
 resource "terraform_data" "authorization" {
