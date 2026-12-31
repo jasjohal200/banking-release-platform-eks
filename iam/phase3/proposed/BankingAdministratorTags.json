@@ -1,36 +1,36 @@
 {
-  "example-cloud-Earlier Contributor-banking-eks-cluster": {
+  "banking-eks-cluster": {
     "Project": "BankingReleasePlatform",
     "Environment": "dev",
     "ManagedBy": "Administrator",
-    "Owner": "EarlierContributor",
+    "Owner": "JasJohal",
     "Purpose": "CloudEngineerTraining",
-    "Name": "example-cloud-Earlier Contributor-banking-eks-cluster",
+    "Name": "banking-eks-cluster",
     "Component": "eks"
   },
-  "example-cloud-Earlier Contributor-banking-fargate-execution": {
+  "banking-fargate-execution": {
     "Project": "BankingReleasePlatform",
     "Environment": "dev",
     "ManagedBy": "Administrator",
-    "Owner": "EarlierContributor",
+    "Owner": "JasJohal",
     "Purpose": "CloudEngineerTraining",
-    "Name": "example-cloud-Earlier Contributor-banking-fargate-execution",
+    "Name": "banking-fargate-execution",
     "Component": "fargate"
   },
-  "example-cloud-Earlier Contributor-banking-flow-logs": {
+  "banking-flow-logs": {
     "Project": "BankingReleasePlatform",
     "Environment": "dev",
     "ManagedBy": "Administrator",
-    "Owner": "EarlierContributor",
+    "Owner": "JasJohal",
     "Purpose": "CloudEngineerTraining",
-    "Name": "example-cloud-Earlier Contributor-banking-flow-logs",
+    "Name": "banking-flow-logs",
     "Component": "logging"
   },
-  "example-cloud-Earlier Contributor-banking-app-deploy-dev": {
+  "banking-app-deploy-dev": {
     "Project": "BankingReleasePlatform",
     "Environment": "dev",
     "ManagedBy": "Administrator",
-    "Owner": "EarlierContributor",
+    "Owner": "JasJohal",
     "Purpose": "CloudEngineerTraining",
     "Name": "banking-dev-app-deployment",
     "Component": "security"
@@ -39,7 +39,7 @@
     "Project": "BankingReleasePlatform",
     "Environment": "dev",
     "ManagedBy": "Administrator",
-    "Owner": "EarlierContributor",
+    "Owner": "JasJohal",
     "Purpose": "CloudEngineerTraining",
     "Name": "banking-dev-kms",
     "Component": "security"

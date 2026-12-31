@@ -4,7 +4,7 @@
     {
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster",
+      "Resource": "arn:aws:iam::123456789012:role/banking-eks-cluster",
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": "eks.amazonaws.com"
@@ -14,7 +14,7 @@
     {
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution",
+      "Resource": "arn:aws:iam::123456789012:role/banking-fargate-execution",
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": "eks-fargate-pods.amazonaws.com"
@@ -24,7 +24,7 @@
     {
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs",
+      "Resource": "arn:aws:iam::123456789012:role/banking-flow-logs",
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": "vpc-flow-logs.amazonaws.com"
@@ -34,7 +34,7 @@
     {
       "Effect": "Allow",
       "Action": "s3:ListBucket",
-      "Resource": "arn:aws:s3:::contributor-banking-tfstate-123456789012",
+      "Resource": "arn:aws:s3:::banking-tfstate-123456789012",
       "Condition": {
         "StringLike": {
           "s3:prefix": [
@@ -51,7 +51,7 @@
         "s3:GetObject",
         "s3:PutObject"
       ],
-      "Resource": "arn:aws:s3:::contributor-banking-tfstate-123456789012/banking-release-platform/dev/platform/terraform.tfstate"
+      "Resource": "arn:aws:s3:::banking-tfstate-123456789012/banking-release-platform/dev/platform/terraform.tfstate"
     },
     {
       "Effect": "Allow",
@@ -60,7 +60,7 @@
         "s3:PutObject",
         "s3:DeleteObject"
       ],
-      "Resource": "arn:aws:s3:::contributor-banking-tfstate-123456789012/banking-release-platform/dev/platform/terraform.tfstate.tflock"
+      "Resource": "arn:aws:s3:::banking-tfstate-123456789012/banking-release-platform/dev/platform/terraform.tfstate.tflock"
     },
     {
       "Effect": "Allow",
