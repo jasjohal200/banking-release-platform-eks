@@ -103,7 +103,7 @@ public sealed class DataAndOperationsTests
     [Theory]
     [InlineData("https://sqs.us-east-2.amazonaws.com/123456789012/banking-dev-payments.fifo")]
     [InlineData("https://sqs.us-east-1.amazonaws.com/123456789012/banking-dev-payments")]
-    [InlineData("https://sqs.us-east-2.amazonaws.com/123456789012/banking-dev-payments")]
+    [InlineData("https://sqs.us-east-2.amazonaws.com/999999999999/banking-dev-payments")]
     [InlineData("http://sqs.us-east-2.amazonaws.com/123456789012/banking-dev-payments")]
     public void QueueContractRejectsWrongScope(string queue)
     {
