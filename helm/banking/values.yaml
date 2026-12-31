@@ -1,6 +1,6 @@
 replicaCount: 2
 ownership:
-  owner: EarlierContributor
+  owner: JasJohal
 replicas:
   account: null
   payment: null

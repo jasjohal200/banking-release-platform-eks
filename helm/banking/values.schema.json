@@ -286,7 +286,7 @@
         },
         "roleArn": {
           "type": "string",
-          "pattern": "^$|^arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-payment-runtime-(dev|prod)$"
+          "pattern": "^$|^arn:aws:iam::123456789012:role/banking-payment-runtime-(dev|prod)$"
         },
         "queueUrl": {
           "type": "string",
