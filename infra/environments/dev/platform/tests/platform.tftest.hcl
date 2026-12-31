@@ -5,26 +5,26 @@ mock_provider "aws" {
 }
 override_data {
   target = data.aws_iam_role.cluster
-  values = { arn = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster" }
+  values = { arn = "arn:aws:iam::123456789012:role/banking-eks-cluster" }
 }
 override_data {
   target = data.aws_iam_role.fargate
-  values = { arn = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution" }
+  values = { arn = "arn:aws:iam::123456789012:role/banking-fargate-execution" }
 }
 override_data {
   target = data.aws_iam_role.flow
-  values = { arn = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs" }
+  values = { arn = "arn:aws:iam::123456789012:role/banking-flow-logs" }
 }
 override_data {
   target = data.terraform_remote_state.iam
   values = { outputs = {
     service_roles = {
-      cluster = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster"
-      fargate = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution"
-      flow    = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs"
+      cluster = "arn:aws:iam::123456789012:role/banking-eks-cluster"
+      fargate = "arn:aws:iam::123456789012:role/banking-fargate-execution"
+      flow    = "arn:aws:iam::123456789012:role/banking-flow-logs"
     }
     contract_version         = 1
-    permissions_boundary_arn = "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary"
+    permissions_boundary_arn = "arn:aws:iam::123456789012:policy/banking-service-boundary"
     boundary_policy_sha256   = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
     state_key                = "banking-release-platform/shared/iam-prerequisites/terraform.tfstate"
   } }
@@ -33,11 +33,11 @@ variables {
   iam_boundary_policy_sha256 = "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
   aws_region                 = "us-east-2"
   expected_account_id        = "123456789012"
-  state_bucket_name          = "contributor-banking-tfstate-123456789012"
+  state_bucket_name          = "banking-tfstate-123456789012"
   availability_zones         = ["us-east-2a", "us-east-2b"]
-  cluster_role_arn           = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster"
-  fargate_execution_role_arn = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution"
-  flow_log_role_arn          = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs"
+  cluster_role_arn           = "arn:aws:iam::123456789012:role/banking-eks-cluster"
+  fargate_execution_role_arn = "arn:aws:iam::123456789012:role/banking-fargate-execution"
+  flow_log_role_arn          = "arn:aws:iam::123456789012:role/banking-flow-logs"
   operator_role_arn          = "arn:aws:iam::123456789012:role/test-operator"
   deployer_role_arn          = "arn:aws:iam::123456789012:role/test-deployer"
   prod_deployer_role_arn     = "arn:aws:iam::123456789012:role/test-prod-deployer"
@@ -57,14 +57,14 @@ run "integrated_plan" {
 }
 run "bootstrap_role_as_fargate_rejected" {
   command = plan
-  variables { fargate_execution_role_arn = "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-bootstrap" }
+  variables { fargate_execution_role_arn = "arn:aws:iam::123456789012:role/cloudops-bootstrap" }
   expect_failures = [terraform_data.prerequisites]
 }
 run "approved_cost_center" {
   command = plan
   variables { cost_center = "approved-test-fixture" }
   assert {
-    condition = (output.common_resource_tags.Owner == "EarlierContributor" &&
+    condition = (output.common_resource_tags.Owner == "JasJohal" &&
       output.common_resource_tags.Purpose == "CloudEngineerTraining" &&
     output.common_resource_tags.CostCenter == "approved-test-fixture")
     error_message = "Owner/Purpose are consistent and only the supplied cost center is used."
