@@ -4,7 +4,7 @@ mock_provider "aws" {
 variables {
   aws_region          = "us-east-2"
   expected_account_id = "123456789012"
-  state_bucket_name   = "contributor-banking-tfstate-123456789012"
+  state_bucket_name   = "banking-tfstate-123456789012"
 }
 run "vpc_without_iam_or_kms" {
   command = plan
