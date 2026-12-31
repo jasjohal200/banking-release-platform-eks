@@ -8,7 +8,7 @@ run "project_key_and_operator_only" {
     error_message = "Use one rotated symmetric project key with a seven-day recovery window."
   }
   assert {
-    condition     = aws_iam_role.operator.name == "example-cloud-Earlier Contributor-banking-operator" && !aws_iam_role.operator.force_detach_policies
+    condition     = aws_iam_role.operator.name == "banking-operator" && !aws_iam_role.operator.force_detach_policies
     error_message = "Never replace or force-detach a shared identity."
   }
 }
