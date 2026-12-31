@@ -15,7 +15,7 @@ provider "aws" {
 variable "permissions_boundary_arn" {
   type = string
   validation {
-    condition     = var.permissions_boundary_arn == "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary"
+    condition     = var.permissions_boundary_arn == "arn:aws:iam::123456789012:policy/banking-service-boundary"
     error_message = "Only the separately authorized, administrator-controlled Banking service boundary is allowed."
   }
 }
@@ -28,11 +28,11 @@ variable "boundary_policy_sha256" {
 }
 locals {
   proposal = "${path.module}/../../iam/phase3/proposed"
-  tags     = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "EarlierContributor", Purpose = "CloudEngineerTraining", Component = "service-iam" }
+  tags     = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "JasJohal", Purpose = "CloudEngineerTraining", Component = "service-iam" }
   roles = {
-    cluster = "example-cloud-Earlier Contributor-banking-eks-cluster"
-    fargate = "example-cloud-Earlier Contributor-banking-fargate-execution"
-    flow    = "example-cloud-Earlier Contributor-banking-flow-logs"
+    cluster = "banking-eks-cluster"
+    fargate = "banking-fargate-execution"
+    flow    = "banking-flow-logs"
   }
 }
 data "aws_caller_identity" "current" {}
