@@ -12,13 +12,13 @@ Promotion PRs are only `dev -> stage`, `stage -> uat`, and `uat -> main`. `dev` 
 
 After a PR merge and before the next change, fetch origin, synchronize the working branch with its matching remote, then merge the latest `origin/dev` using ordinary Git merges. Stop on conflicts or command failures; preserve commits. No force pushes, history-rewriting rebases, destructive resets, or deletion of reusable branches. Keep automatic branch deletion disabled.
 
-The original Phase 1, governance and Phase 2 PRs (#1, #2, and #3) are merged; their temporary source branches were retired after ancestry verification and explicit user approval. Preserve their PR records. Use only `feature/app`, `bootstrap`, and `infra` for new work. See `docs/governance/reusable-branches.md` for synchronization and promotion rules. This file is not approval to merge a PR or perform AWS operations.
+Use only `feature/app`, `bootstrap`, and `infra` for new work. This file is not approval to merge a PR or perform AWS operations.
 
 ## Keep authorization separate
 
 Branch names select the workstream, not an AWS role or deployment environment. Preserve environment branch protections and existing required checks; add checks only after real runs prove they are available. Never weaken a gate to make a PR mergeable.
 
-The cloud owner is currently only the verified GitHub user earlier-contributor (ID 150286776). Separate update-only rulesets authorize that user to maintain bootstrap/infra and merge protected refs through PRs; they do not bypass the original protection rulesets. Do not add blanket administrator bypasses. Required independent code-owner approval stays pending a second eligible reviewer. The trusted metadata policy in governance PR #2 rejects application changes to sensitive/unknown files and validates only the six approved routes; its aggregate becomes mandatory only after observed execution. Never check out or execute PR-provided code in pull_request_target jobs or grant those jobs AWS secrets/OIDC tokens.
+Configure the repository owner, rulesets, and required reviewers for your own GitHub account before use; deployment identity in this copy is placeholder configuration. Never check out or execute PR-provided code in pull_request_target jobs or grant those jobs AWS secrets/OIDC tokens.
 
 Bootstrap scope and shared exceptions are defined by scripts/governance/validate_pr_paths.py after its reviewed merge. Changing that policy, CODEOWNERS or generic workflows requires an infra/security PR. Maintain only real verified owners; do not invent teams or usernames.
 

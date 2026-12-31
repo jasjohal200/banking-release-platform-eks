@@ -1,137 +1,154 @@
-# Banking Release Platform
+# Banking Release Platform on AWS EKS
 
-AWS Week 4 Financial Services CI/CD and Kubernetes Release Platform. The repository contains .NET Account and Payment APIs, container and Helm deployment code, Terraform AWS infrastructure, GitHub Actions workflows, security/governance controls, and operational runbooks. All sample customers and payments are fictional.
+> **Project contributors:** Jas Johal (@jasjohal200) and Earlier Contributor (@earlier-contributor). **Original repository:** [earlier-contributor/BankingReleasePlatform-AWS-EKS](https://github.com/earlier-contributor/BankingReleasePlatform-AWS-EKS).
 
-The development default is [`dev`](https://github.com/earlier-contributor/BankingReleasePlatform-AWS-EKS). Use the [documentation index](docs/infrastructure/INDEX.md) to find architecture, deployment, infrastructure, security, cleanup, and historical evidence guides. Deployment and AWS status are time-sensitive; check the dated [infrastructure reconciliation](docs/infrastructure/RECONCILIATION.md) and linked GitHub run records rather than inferring live state from source code or an old report.
+A fictional banking release platform built to practise the work behind
+application support, production support and junior DevOps roles: two .NET
+APIs, containers, Kubernetes deployment with Helm, Terraform-managed AWS
+infrastructure, CI/CD gates, monitoring and incident runbooks. All customers,
+accounts and payments are made up. No real money moves.
 
-## Prerequisites
+> **Repository notes:** Earlier commit history is preserved in this repository.
+> This portfolio copy includes this README, an offline
+> deployment-config validator with tests and CI
+> ([`tools/validate_deployment_config.py`](tools/validate_deployment_config.py)),
+> a [troubleshooting guide](docs/TROUBLESHOOTING.md), and updated owner
+> labels for this version. The application, Terraform, Helm chart and
+> remaining project documents come from the original repository, with historical
+> assignment and deployment records removed and deployment identity replaced
+> by placeholders in this adapted copy.
 
-- .NET SDK 10.0.400 or a newer patch in the 10.0.4xx feature band. `global.json` chooses the installed compatible patch.
-- Docker Desktop with Linux containers and Docker Compose v2 or later.
-- PowerShell 5.1 or later for the included smoke scripts. `test-local.ps1` uses Windows process and port APIs.
-- Free local ports 5101 and 5102. Compose binds these to loopback on your computer.
+## What it does
 
-.NET 10 is a supported LTS release through November 14, 2028. .NET 8 reaches end of support on November 10, 2026. ([Microsoft support policy](https://dotnet.microsoft.com/en-us/platform/support/policy/dotnet-core))
+- **Account API** serves fictional sample accounts and validates whether a
+  payment amount can be taken from an account.
+- **Payment API** calls the Account API, records the simulated payment
+  decision, supports idempotency keys, and returns `503` with a clear error
+  code when the Account service is unavailable.
+- Both APIs expose `/health` (process is alive), `/ready` (storage is ready)
+  and `/metrics` (Prometheus format).
+- The same services run locally with Docker Compose, and are packaged for
+  Amazon EKS with the Helm chart in [`helm/banking`](helm/banking).
+- Terraform under [`infra/`](infra) describes the AWS side (networking, EKS,
+  ECR, data, IAM prerequisites), and GitHub Actions workflows under
+  [`.github/workflows`](.github/workflows) cover build, validation, publish,
+  deploy and rollback. Cloud deployment is gated and approval-based and is
+  not live from this copy; deployment identity is placeholder configuration
+  (see the documentation map note below).
 
-## Run both services with Docker Compose
+## Architecture
 
-From the repository root:
-
-```powershell
-docker compose config --quiet
-docker compose up --build -d
-./scripts/smoke-test.ps1
-docker compose ps
-docker compose logs --tail 50
+```mermaid
+flowchart LR
+    Client[Client / smoke script] -->|HTTP :5102| Payment[Payment API]
+    Client -->|HTTP :5101| Account[Account API]
+    Payment -->|validate account| Account
+    Payment -. optional, gated .-> SQS[SQS via transactional outbox]
+    Account -. optional .-> DB[(PostgreSQL)]
+    Payment -. optional .-> DB
 ```
 
-Account API is at `http://localhost:5101`; Payment API is at `http://localhost:5102`. `/health` on each should return `Healthy` with HTTP 200. The smoke script waits for startup and verifies real HTTP communication between the containers. Compose dependency ordering alone does not guarantee readiness.
+Locally, Compose puts both APIs on one private network and only exposes
+loopback ports `5101` and `5102` on your machine. In Kubernetes, the Helm
+chart runs both services with private service discovery, resource requests
+and limits, and safe defaults: ingress and messaging are **disabled and
+unapproved** until someone deliberately turns them on.
 
-```powershell
+## Run it locally
+
+Prerequisites: Docker with Compose v2, or the .NET 10 SDK. Free ports
+`5101` and `5102`.
+
+With Docker Compose (from the repository root):
+
+```bash
+docker compose config --quiet
+docker compose up --build -d
+docker compose ps
+curl http://localhost:5101/health
+curl http://localhost:5102/health
+curl http://localhost:5101/api/accounts
+curl -X POST http://localhost:5102/api/payments \
+  -H "Content-Type: application/json" \
+  -d '{"accountId":"ACC1001","amount":25,"currency":"USD"}'
 docker compose down
 ```
 
-This stops and removes only this Compose project's containers and network. The two local images remain available. No AWS resources are involved.
+Expected: both health checks return `Healthy`, and the payment returns
+HTTP 200 with `"status": "simulated"`.
 
-Build images separately if needed (use the repository root as the build context):
+Without Docker, run each API in its own terminal:
 
-```powershell
-docker build -f apps/Account.Api/Dockerfile -t banking-week4/account-api:local .
-docker build -f apps/Payment.Api/Dockerfile -t banking-week4/payment-api:local .
-```
-
-## Run without Docker
-
-Restore and run Account API in one PowerShell terminal:
-
-```powershell
-dotnet restore BankingReleasePlatform.sln --locked-mode
+```bash
 dotnet run --project apps/Account.Api -- --urls http://localhost:5101
+dotnet run --project apps/Payment.Api -- --urls http://localhost:5102 \
+  --AccountApi:BaseUrl http://localhost:5101/
 ```
 
-Run Payment API in a second terminal:
+## Checks you can run anywhere
 
-```powershell
-dotnet run --project apps/Payment.Api -- --urls http://localhost:5102 --AccountApi:BaseUrl http://localhost:5101/
+The adapted version adds an offline validator that needs only Python 3.12,
+no Docker, Helm or cloud account. It checks the Helm chart metadata, safe
+defaults in `values.yaml` (ingress/messaging off), environment files, JSON
+validity, Compose loopback ports and hardening options, and that base images
+do not use `:latest`:
+
+```bash
+python3 tools/validate_deployment_config.py
+python3 -m unittest discover -s tools/tests -v
 ```
 
-Run `./scripts/smoke-test.ps1` in a third terminal. Stop the APIs with Ctrl+C. An alternative is `./scripts/test-local.ps1`, which builds, starts the two APIs, runs smoke checks, and stops the processes it started. It refuses to use occupied ports. For alternate ports: `./scripts/test-local.ps1 -AccountPort 5201 -PaymentPort 5202`.
+The existing .NET test suite (needs the .NET SDK):
 
-## Automated tests and formatting
-
-```powershell
+```bash
 dotnet restore BankingReleasePlatform.sln --locked-mode
 dotnet test BankingReleasePlatform.sln -c Release --no-restore
-dotnet format BankingReleasePlatform.sln --verify-no-changes --no-restore
 ```
 
-The xUnit tests exercise account endpoints, business decisions, payment request validation, HTTP client contracts, malformed JSON, network errors, timeouts and unexpected dependency responses. Payment tests substitute Account HTTP responses for deterministic failure cases; the smoke script additionally exercises the two real running services. NuGet lock files are committed. Docker restores in locked mode. Test outputs and process logs belong under ignored `artifacts/`.
+## Skills demonstrated
 
-## Try a payment
+- **Application / production support:** health vs readiness endpoints, clear
+  error codes (`400`/`404`/`409`/`422`/`503`), idempotency, dependency
+  failure behaviour, logs and metrics, incident runbooks.
+- **Cloud support / IT operations:** AWS EKS, ECR, IAM roles and OIDC,
+  environment promotion (dev, stage, uat, main), monitoring and alerts.
+- **Junior DevOps:** Docker and Compose hardening (read-only filesystem, no
+  capabilities, no privilege escalation), Helm values per environment,
+  Terraform modules, GitHub Actions CI/CD with approval gates, rollback
+  procedures, and offline config validation in CI.
 
-```powershell
-Invoke-RestMethod -Uri http://localhost:5101/api/accounts
-Invoke-RestMethod -Uri http://localhost:5101/api/accounts/ACC1001
+## Documentation map
 
-$request = @{ accountId = 'ACC1001'; amount = 25; currency = 'USD' } | ConvertTo-Json
-Invoke-RestMethod -Method Post -Uri http://localhost:5102/api/payments -ContentType application/json -Body $request
-```
+Start with the engineering documentation that remains in this adapted copy:
 
-Expected result: HTTP 200, `status: simulated`, `code: payment_approved`, and a generated `paymentId`. No funds move and no balances change. Default memory mode retains a bounded payment journal until the API restarts. Send the same `Idempotency-Key` header and body to replay one payment; a changed body with that key returns 409. Explicit PostgreSQL mode persists the journal and transactional outbox across restarts. This remains a simulation, not a financial ledger.
+| Topic | Document |
+| --- | --- |
+| Architecture overview | [`docs/architecture.md`](docs/architecture.md) |
+| Deployment architecture | [`docs/deployment/ARCHITECTURE.md`](docs/deployment/ARCHITECTURE.md) |
+| Day-to-day runbook | [`docs/deployment/RUNBOOK.md`](docs/deployment/RUNBOOK.md) |
+| Incident handling | [`docs/deployment/INCIDENTS.md`](docs/deployment/INCIDENTS.md) |
+| Monitoring and alerts | [`docs/deployment/monitoring/README.md`](docs/deployment/monitoring/README.md) |
+| Infrastructure index | [`docs/infrastructure/INDEX.md`](docs/infrastructure/INDEX.md) |
+| Troubleshooting (adapted) | [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) |
 
-| Sample account | Fictional customer | Balance | Active |
-| --- | --- | ---: | --- |
-| ACC1001 | Alex Example | 1500.50 USD | Yes |
-| ACC1002 | Sam Sample | 75.00 USD | Yes |
-| ACC1003 | Taylor Fiction | 400.00 USD | No |
-| ACC1004 | Jordan Demo | 0.00 USD | Yes |
+Historical assignment, phase, governance, and deployment-evidence documents
+from the original project were removed in this adapted copy; they remain in
+the original repository and in earlier commits here. Deployment identity is
+placeholder configuration: `123456789012` stands in for the AWS account ID
+(the AWS documentation example account), role names use neutral `banking-` /
+`cloudops-` prefixes, and GitHub OIDC subjects use `<GITHUB_OWNER_ID>` /
+`<GITHUB_REPO_ID>`. Configure your own AWS account, IAM roles, state bucket,
+and OIDC trust before running any cloud workflow; do not deploy as-is.
 
-| API | Operation | Result |
-| --- | --- | --- |
-| Account | `GET /api/accounts` | List sample accounts |
-| Account | `GET /api/accounts/{id}` | Account with balance/activity; 404 if missing |
-| Account | `POST /api/accounts/{id}/validate` | Body: `{"amount":25,"currency":"USD"}`; validation decision |
-| Both | `GET /health` | Process health, HTTP 200 `Healthy` |
-| Both | `GET /ready` | Storage/migration readiness; 503 during a PostgreSQL outage |
-| Both | `GET /metrics` | Private Prometheus endpoint with bounded route labels |
-| Payment | `POST /api/payments` | Body: `{"accountId":"ACC1001","amount":25,"currency":"USD"}`; simulation decision |
-| Payment | `GET /api/payments/{id}` | Stored payment, using the returned compact UUID; 404 if missing |
+## Troubleshooting
 
-Validation decisions from Account use HTTP 200 for known accounts, including negative business decisions. A missing account uses 404. Payment maps negative business decisions to 422, missing accounts to 404, invalid inputs to 400, and dependency failure to 503. Invalid JSON also returns 400. Amounts must be positive, at most 1,000,000, and have at most two decimal places; use three uppercase currency letters. Payment IDs allow at most 64 ASCII letters/digits/hyphens. The sample accounts support USD.
+See [`docs/TROUBLESHOOTING.md`](docs/TROUBLESHOOTING.md) for the common
+local problems: ports already in use, Payment returning `503`, health
+passing while payments fail, and config validation failures.
 
-Payment uses a three-second outbound timeout and approves only a consistent validation response. `/health` confirms the API process is alive; it does not claim its dependencies are available. A payment request verifies the actual Account dependency path.
+## Notes and limits
 
-## Configuration and boundaries
-
-Payment reads `AccountApi:BaseUrl`, with `http://localhost:5101/` as the local default. In Compose, `AccountApi__BaseUrl=http://account-api:8080/` uses Docker's service name resolution. `localhost` inside the payment container refers to that container itself, so it cannot be used to reach Account API.
-
-Each Dockerfile builds with the SDK in one stage and copies only published output into an ASP.NET runtime stage. The runtime runs as the image's unprivileged application user. Compose uses a read-only filesystem, temporary `/tmp`, no Linux capabilities, and no privilege escalation. Compose tags remain local development tags. The merged publication/deployment workflows prepare immutable SHA/run tags and verified ECR digests; no cloud publication has run.
-
-`IAccountRepository` selects sample memory data or explicit PostgreSQL storage. `IAccountClient` isolates Payment's HTTP dependency. PostgreSQL uses verified TLS in production, mounted connection files, explicit checksum-verified forward migrations and separate runtime/migration database privileges. Messaging is disabled by default; enabling it requires a durable outbox and approved SQS/IRSA references. Authentication and ledger operations remain outside this synthetic lab. Actual cloud secrets, telemetry, publication and deployment acceptance are pending.
-
-## Phase 6 offline data and operational preparation
-
-Run `python scripts/deploy/offline.py --skip-install` with the pinned tools already installed, or omit `--skip-install` for setup. The command runs API, Helm/Kubernetes, monitoring, container, PostgreSQL/SQS recovery and vulnerability checks without an AWS session. Run `python scripts/deploy/data-integration.py` for the isolated data suite; it starts only owned loopback Docker fixtures and cleans them up.
-
-[Data and event operations](docs/deployment/DATA-AND-EVENTS.md), [incident recovery](docs/deployment/INCIDENTS.md), [monitoring configuration](docs/deployment/monitoring/README.md), [architecture](docs/deployment/ARCHITECTURE.md) and [the 15-minute demonstration](docs/deployment/DEMO-PRESENTATION.md) cover the prepared implementation and remaining evidence. The gated Kubernetes demonstration also checks one durable payment after restart, scaling and failed-upgrade rollback when persistent storage is explicitly authorized. Live EKS, application, database, messaging, monitoring and rollback acceptance remain incomplete; the project is not finished.
-
-## Local dependency failure demonstration
-
-With Compose running:
-
-```powershell
-docker compose stop account-api
-./scripts/smoke-test.ps1 -ExpectAccountUnavailable
-docker compose start account-api
-./scripts/smoke-test.ps1
-```
-
-While Account API is stopped, Payment's `/health` stays healthy but payment requests return 503 with `account_service_unavailable` and no payment reference. After Account restarts, the ordinary checks should pass again. This is a local dependency check; the assignment's controlled EKS release failure and rollback demonstration remains Phase 7 work.
-
-## Working branches
-
-Reuse `feature/app` for application work, `bootstrap` for backend/OIDC work, and `infra` for infrastructure and governance. Each change goes through a PR into `dev`; environment promotion uses `dev` → `stage` → `uat` → `main`. The three historical phase branches have been retired after their PRs merged. See [branch workflow](docs/governance/reusable-branches.md) and [repository instructions](AGENTS.md).
-
-## Infrastructure and operations
-
-The repository includes Terraform roots and modules, the `helm/banking` chart, deployment and rollback workflows, monitoring configuration, and protected cleanup procedures. Find the canonical guides in the [documentation index](docs/infrastructure/INDEX.md). The [dated reconciliation](docs/infrastructure/RECONCILIATION.md) and actual GitHub Actions runs are the sources for time-sensitive deployment evidence; old phase reports are retained as historical records only.
+- This is a training/lab platform with fictional data, not a real banking
+  system. There is no customer authentication and no real ledger.
+- AWS resources are not created by running anything in this README. Cloud
+  steps in the original docs require explicit approval and an AWS account.
