@@ -53,7 +53,7 @@ variable "kubernetes_version" {
 variable "addon_versions" { type = map(string) }
 variable "owner" {
   type    = string
-  default = "EarlierContributor"
+  default = "JasJohal"
   validation {
     condition     = length(trimspace(var.owner)) > 0 && length(var.owner) <= 128
     error_message = "Use the approved non-sensitive project owner tag."
@@ -76,9 +76,9 @@ locals {
   }, var.cost_center == null ? {} : { CostCenter = var.cost_center })
 }
 data "aws_caller_identity" "current" {}
-data "aws_iam_role" "cluster" { name = "example-cloud-Earlier Contributor-banking-eks-cluster" }
-data "aws_iam_role" "fargate" { name = "example-cloud-Earlier Contributor-banking-fargate-execution" }
-data "aws_iam_role" "flow" { name = "example-cloud-Earlier Contributor-banking-flow-logs" }
+data "aws_iam_role" "cluster" { name = "banking-eks-cluster" }
+data "aws_iam_role" "fargate" { name = "banking-fargate-execution" }
+data "aws_iam_role" "flow" { name = "banking-flow-logs" }
 # Read the actual Terraform-managed IAM stage outputs. No administrator role
 # ARN is a substitute for this independently locked state contract.
 data "terraform_remote_state" "iam" {
@@ -102,14 +102,14 @@ resource "terraform_data" "prerequisites" {
         data.aws_iam_role.flow.arn == var.flow_log_role_arn &&
         data.terraform_remote_state.iam.outputs.contract_version == 1 &&
         data.terraform_remote_state.iam.outputs.state_key == "banking-release-platform/shared/iam-prerequisites/terraform.tfstate" &&
-        data.terraform_remote_state.iam.outputs.permissions_boundary_arn == "arn:aws:iam::${var.expected_account_id}:policy/example-cloud-Earlier Contributor-banking-service-boundary" &&
+        data.terraform_remote_state.iam.outputs.permissions_boundary_arn == "arn:aws:iam::${var.expected_account_id}:policy/banking-service-boundary" &&
         data.terraform_remote_state.iam.outputs.boundary_policy_sha256 == var.iam_boundary_policy_sha256 &&
         local.service_roles == { cluster = var.cluster_role_arn, fargate = var.fargate_execution_role_arn, flow = var.flow_log_role_arn } &&
         length(distinct([var.cluster_role_arn, var.fargate_execution_role_arn, var.flow_log_role_arn, var.operator_role_arn, var.deployer_role_arn, var.prod_deployer_role_arn])) == 6 &&
         var.operator_role_arn != var.deployer_role_arn &&
-        !endswith(var.operator_role_arn, "/example-cloud-Earlier Contributor-cloudops-bootstrap") &&
-        !endswith(var.deployer_role_arn, "/example-cloud-Earlier Contributor-cloudops-bootstrap") &&
-        !endswith(var.prod_deployer_role_arn, "/example-cloud-Earlier Contributor-cloudops-bootstrap") &&
+        !endswith(var.operator_role_arn, "/cloudops-bootstrap") &&
+        !endswith(var.deployer_role_arn, "/cloudops-bootstrap") &&
+        !endswith(var.prod_deployer_role_arn, "/cloudops-bootstrap") &&
         alltrue([for arn in [var.operator_role_arn, var.deployer_role_arn, var.prod_deployer_role_arn] : startswith(arn, "arn:aws:iam::${var.expected_account_id}:role/")]) &&
         startswith(var.kms_key_arn, "arn:aws:kms:${var.aws_region}:${var.expected_account_id}:key/") &&
       data.aws_kms_key.this.key_state == "Enabled")
