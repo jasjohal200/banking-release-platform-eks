@@ -10,7 +10,7 @@
       "Condition": {
         "StringEquals": {
           "token.actions.githubusercontent.com:aud": "sts.amazonaws.com",
-          "token.actions.githubusercontent.com:sub": "repo:earlier-contributor@150286776/BankingReleasePlatform-AWS-EKS@1413860979:environment:bootstrap"
+          "token.actions.githubusercontent.com:sub": "repo:jasjohal200@<GITHUB_OWNER_ID>/banking-release-platform-eks@<GITHUB_REPO_ID>:environment:bootstrap"
         }
       }
     }
