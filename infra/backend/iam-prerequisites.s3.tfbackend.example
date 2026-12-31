@@ -1,4 +1,4 @@
-bucket = "contributor-banking-tfstate-123456789012"
+bucket = "banking-tfstate-123456789012"
 key = "banking-release-platform/shared/iam-prerequisites/terraform.tfstate"
 region = "us-east-2"
 encrypt = true
