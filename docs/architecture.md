@@ -1,6 +1,6 @@
 # Architecture and repository layout
 
-Project name: Banking Release Platform. Local workspace: `bank_system_week4_project_EarlierContributor`. Confirmed GitHub identity: [earlier-contributor/BankingReleasePlatform-AWS-EKS](https://github.com/earlier-contributor/BankingReleasePlatform-AWS-EKS). No remote existed at initial inspection; `origin` now points to the confirmed repository. This is a new project, separate from CloudOpsTracker.
+Project name: Banking Release Platform. Local workspace: `banking-release-platform`. Confirmed GitHub identity: [jasjohal200/banking-release-platform-eks](https://github.com/jasjohal200/banking-release-platform-eks). No remote existed at initial inspection; `origin` now points to the confirmed repository. This is a new project, separate from CloudOpsTracker.
 
 ## Implemented Phase 1 architecture
 
@@ -70,10 +70,9 @@ scripts/
   test-local.ps1        # launches native processes and cleans them up
 docs/
   architecture.md
-  assignment-requirements.md
-  reference-project-review.md
-  phase-1-report.md
-  phase-1-pr.md
+  deployment/
+  infrastructure/
+  TROUBLESHOOTING.md
 README.md
 ```
 
