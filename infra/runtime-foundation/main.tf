@@ -13,9 +13,9 @@ provider "aws" {
   default_tags { tags = local.tags }
 }
 locals {
-  tags      = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "EarlierContributor", Purpose = "CloudEngineerTraining", Component = "runtime-foundation" }
+  tags      = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "JasJohal", Purpose = "CloudEngineerTraining", Component = "runtime-foundation" }
   documents = "${path.module}/../../iam/runtime-foundation"
-  operator  = "example-cloud-Earlier Contributor-banking-operator"
+  operator  = "banking-operator"
 }
 data "aws_caller_identity" "current" {}
 resource "terraform_data" "authorization" {
