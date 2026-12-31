@@ -108,10 +108,10 @@ CODEOWNERS, IAM, infrastructure, governance and unrelated workflows remain restr
 The required Repository security policy passes; all existing protection rules remain.
 PR #9 is merged, followed by final infrastructure preparation PR #11. Live publication
 and application/infrastructure deployment remain separately authorized operations.
-See [the current reconciliation](../infrastructure/RECONCILIATION.md). Only add Application CI as a required check after its trusted
+Only add Application CI as a required check after its trusted
 workflow is installed in dev and successful execution is observed.
 
-Read ENVIRONMENT.md, CHAT1-REQUIREMENTS.md, RUNBOOK.md and REPORT.md for setup and evidence.
+Read ENVIRONMENT.md and RUNBOOK.md for setup.
 
 ## Prepared persistence, messaging and monitoring
 
@@ -122,6 +122,6 @@ mode and messaging disabled. `APP_DATA_OPERATIONS_ENABLED=true` and validated
 belong in those values. Existing digest provenance, environment reviews and rollback
 gates still apply. See [data and events](DATA-AND-EVENTS.md),
 [incident recovery](INCIDENTS.md), [monitoring](monitoring/README.md),
-[architecture](ARCHITECTURE.md) and [demonstration material](DEMO-PRESENTATION.md).
+[architecture](ARCHITECTURE.md).
 The new offline data suite uses only isolated local Docker fixtures. Live acceptance
 and alert delivery remain pending.

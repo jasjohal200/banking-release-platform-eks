@@ -39,7 +39,7 @@ rollout/rollback. See `docs/infrastructure/PROJECT-PIPELINE.md` for the one-time
 GitHub App connection, Terraform runner stage, network path and cost review.
 
 The administrator must review an OIDC role with audience sts.amazonaws.com and exact
-subjects repo:earlier-contributor@150286776/BankingReleasePlatform-AWS-EKS@1413860979:environment:dev (and only
+subjects repo:jasjohal200@<GITHUB_OWNER_ID>/banking-release-platform-eks@<GITHUB_REPO_ID>:environment:dev (and only
 separately approved environment subjects for promotion). GitHub's environment branch
 rules independently enforce the source ref; OIDC environment subjects do not encode it.
 Do not trust feature/app, infra, bootstrap working branches or wildcard environment

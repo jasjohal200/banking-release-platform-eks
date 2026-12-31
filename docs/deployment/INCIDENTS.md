@@ -2,7 +2,7 @@
 
 Prepared trainer runbook. Local Docker/database/message failure evidence is available;
 live EKS/Helm, RDS restore, SQS redrive and notification delivery remain pending.
-Owner: EarlierContributor. Record severity, start/detection/recovery UTC timestamps,
+Owner: JasJohal. Record severity, start/detection/recovery UTC timestamps,
 affected release digests, symptom, cause, recovery action and post-recovery checks.
 
 | Incident | Detection / severity | Investigation | Recovery and acceptance |
