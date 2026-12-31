@@ -13,9 +13,9 @@ provider "aws" {
   default_tags { tags = local.tags }
 }
 locals {
-  tags = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "EarlierContributor", Purpose = "CloudEngineerTraining", Component = "policy-iam" }
+  tags = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "JasJohal", Purpose = "CloudEngineerTraining", Component = "policy-iam" }
   policies = {
-    boundary = { name = "example-cloud-Earlier Contributor-banking-service-boundary", file = "BankingServicePermissionsBoundary.json" }
+    boundary = { name = "banking-service-boundary", file = "BankingServicePermissionsBoundary.json" }
     iam_cap  = { name = "BankingTerraformProvisioner-IamPrerequisites", file = "BankingTerraformProvisioner-IamPrerequisites.json" }
   }
 }
