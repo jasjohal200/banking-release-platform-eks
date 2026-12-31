@@ -19,8 +19,7 @@ VPC with Banking/dev ownership tags, writes only its state, and deletes only its
 state lock. It retains the backend, state history and all shared IAM resources.
 No imports, state removal, force unlocks, targeted plans or forced deletes occur.
 
-The workflow also removes unused policy prerequisites as described in
-[POLICY-PREREQUISITES.md](POLICY-PREREQUISITES.md), with its own target/phrase and
+The workflow also removes unused policy prerequisites, with its own target/phrase and
 checks that policy users and dependent project states are absent. It refuses full
 platform states, populated VPCs and dependent data states.
 
@@ -40,8 +39,8 @@ Two reviews and the same-run state/binary checks apply before any deletes.
 The `runtime-foundation` target removes the unused project operator/alias and
 schedules the actual project KMS key for deletion after seven days. It rejects live
 operator cluster access, key grants and encrypted cluster/database/snapshot/EBS/log/
-queue use. [RUNTIME-FOUNDATION.md](RUNTIME-FOUNDATION.md) explains the restricted
-inventory, cost and pending-deletion verification. Existing/shared keys are retained.
+queue use, and verifies the restricted inventory, cost, and pending-deletion
+state. Existing/shared keys are retained.
 
 Full platform/data
 teardown must be implemented and reviewed before

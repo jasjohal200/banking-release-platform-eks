@@ -16,7 +16,7 @@ PRs #8, #9 and #10 are merged in dev. One coordinator now owns integration. Reus
 | Banking selector | Entire banking-dev namespace, no extra Pod labels required |
 | Controller identity | IRSA: system:serviceaccount:kube-system:aws-load-balancer-controller |
 | IRSA outputs | oidc_issuer_url and oidc_provider_arn; administrator approves final exact trust |
-| Controller role | example-cloud-Earlier Contributor-banking-alb-controller; administrator-created, not execution role |
+| Controller role | banking-alb-controller; administrator-created, not execution role |
 | Networking outputs | vpc_id, application_subnet_ids, public_subnet_ids, cluster_security_group_id |
 | ALB | IP targets; approved public subnets for internet-facing ALB; disabled until separately approved |
 | Kubernetes access | Approved operator has cluster admin; separate dev/prod application groups have only their namespace release RBAC |

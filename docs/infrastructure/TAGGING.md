@@ -10,7 +10,7 @@ discovery tags. No tag contains secrets or customer information.
 | Project | BankingReleasePlatform |
 | Environment | dev |
 | ManagedBy | Terraform |
-| Owner | EarlierContributor; configurable only with an approved owner |
+| Owner | JasJohal; configurable only with an approved owner |
 | Purpose | CloudEngineerTraining |
 | CostCenter | Optional `cost_center`; absent when null. Never an invented billing code. |
 | Component | network, eks, fargate, registry, security, logging |

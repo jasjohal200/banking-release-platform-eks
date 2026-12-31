@@ -1,6 +1,6 @@
 # Phase 3 EKS Fargate architecture
 
-PRs #8/#9/#10/#11 are integrated in dev. This diagram describes the prepared deployment flow. No Phase 3 deployment is evidenced; actual AWS inventory must be refreshed through approved access. See [the current reconciliation](RECONCILIATION.md).
+PRs #8/#9/#10/#11 are integrated in dev. This diagram describes the prepared deployment flow. No Phase 3 deployment is evidenced; actual AWS inventory must be refreshed through approved access.
 
 ```mermaid
 flowchart TD
@@ -63,4 +63,4 @@ with distinct release identity groups and operator-installed namespace RBAC/quot
 Apply both helm/banking/namespaces manifests and iam/phase3/deployer-verification-rbac.yaml
 only after approved EKS creation. No application identity may install these controls.
 The exact current platform inventory is 46 managed entries, 33 taggable.
-See SHARED-CLUSTER.md and ADMIN-REQUEST.md for current architecture/access limits.
+Deployment identity values in this copy are placeholders; configure your own account, roles, and OIDC trust before use.

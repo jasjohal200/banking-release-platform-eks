@@ -8,7 +8,7 @@ mode. Partial deployment requires a separately reviewed bounded recovery operati
 
 ## Actual prerequisite interface
 
-The single [administrator request](ADMIN-REQUEST.md) is authoritative. The data root
+Configure your own deployment identity and prerequisites first. The data root
 requires actual VPC ID, two isolated database subnet IDs, active cluster SG, data key,
 PostgreSQL 17 patch/class, RDS monitoring role and approved existing SNS topic.
 `scripts/infra/data_guard.py` rejects unknown/duplicate fields, credentials, wrong

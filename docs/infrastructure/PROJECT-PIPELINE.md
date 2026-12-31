@@ -90,6 +90,5 @@ App CD combines publication/deployment, and App Rollback is a separate protected
 recovery entry. The rollback receipt now follows both rollout and service smoke
 checks. Cleanup waits for the documented Kubernetes deletion timeouts and verifies
 that namespace, controller service account, and release RBAC objects are gone.
-See [the presentation walkthrough](PIPELINE-PRESENTATION.md) for controls and
-readiness limits. Existing required checks and protections stay in place. These
+Existing required checks and protections stay in place. These
 latest changes were intentionally left untested and undeployed for the joint test.

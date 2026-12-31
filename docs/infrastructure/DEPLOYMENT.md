@@ -13,7 +13,7 @@ Status: source prepared, not deployed. Phase 2 is complete and unchanged. Use on
 {
   "availability_zones": ["us-east-2a", "us-east-2b"],
   "vpc_cidr": "10.70.0.0/16",
-  "owner": "EarlierContributor",
+  "owner": "JasJohal",
   "endpoint_cidrs": ["APPROVED_OPERATOR_OR_RUNNER_IPV4_CIDR"],
   "cluster_role_arn": "ACTUAL_APPROVED_CLUSTER_ROLE_ARN",
   "fargate_execution_role_arn": "ACTUAL_APPROVED_PATHLESS_FARGATE_EXECUTION_ROLE_ARN",
