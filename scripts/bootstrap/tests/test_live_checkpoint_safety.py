@@ -21,7 +21,7 @@ plans = load("verify-bootstrap-plan.py")
 bucket_check = load("verify-state-bucket.py")
 diagnosis = load("inspect-lifecycle.py")
 ACCOUNT = "0" * 12
-BUCKET = "contributor-banking-tfstate-" + ACCOUNT
+BUCKET = "banking-tfstate-" + ACCOUNT
 
 
 class LiveLockSafetyTests(unittest.TestCase):

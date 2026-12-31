@@ -10,7 +10,7 @@ spec.loader.exec_module(policies)
 class PolicySafetyTests(unittest.TestCase):
     def test_existing_trust_is_preserved(self):
         current = {"Version": "2012-10-17", "Statement": [{"Sid": "ExistingProject", "Effect": "Allow", "Action": "sts:AssumeRoleWithWebIdentity", "Principal": {"Federated": "existing-test-principal"}}]}
-        settings = {"use_default": True, "use_immutable_subject": True, "sub_claim_prefix": "repo:earlier-contributor@150286776/BankingReleasePlatform-AWS-EKS@1413860979"}
+        settings = {"use_default": True, "use_immutable_subject": True, "sub_claim_prefix": "repo:jasjohal200@<GITHUB_OWNER_ID>/banking-release-platform-eks@<GITHUB_REPO_ID>"}
         updated = policies.trust_update(current, "0" * 12, settings)
         self.assertEqual(current["Statement"][0], updated["Statement"][0])
         self.assertEqual(1, len(current["Statement"]))

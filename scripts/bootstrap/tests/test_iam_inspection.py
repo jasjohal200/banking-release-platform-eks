@@ -32,7 +32,7 @@ class IamInspectionTests(unittest.TestCase):
 
     def test_complete_matching_configuration_uses_only_reads(self):
         account = "0" * 12
-        arn = f"arn:aws:iam::{account}:role/example-cloud-Earlier Contributor-cloudops-bootstrap"
+        arn = f"arn:aws:iam::{account}:role/cloudops-bootstrap"
         trust = {"Sid": "FixtureTrust", "Effect": "Allow"}
         policy = {"Version": "2012-10-17", "Statement": []}
         def reader(operation, *arguments):

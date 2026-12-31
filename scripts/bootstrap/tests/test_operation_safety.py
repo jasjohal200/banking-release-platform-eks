@@ -19,7 +19,7 @@ seed = load("initialize-state-bucket.py")
 imports = load("import-state-bucket.py")
 oidc = load("check-oidc-provider.py")
 ACCOUNT = "0" * 12
-BUCKET = "contributor-banking-tfstate-" + ACCOUNT
+BUCKET = "banking-tfstate-" + ACCOUNT
 
 
 def aws_error(code):
@@ -29,7 +29,7 @@ def aws_error(code):
 class OperationSafetyTests(unittest.TestCase):
     def setUp(self):
         self.values = dict(AWS_EXPECTED_ACCOUNT_ID=ACCOUNT, AWS_REGION="us-east-2", TF_STATE_BUCKET=BUCKET,
-                           ROLE_ARN=f"arn:aws:iam::{ACCOUNT}:role/example-cloud-Earlier Contributor-cloudops-bootstrap",
+                           ROLE_ARN=f"arn:aws:iam::{ACCOUNT}:role/cloudops-bootstrap",
                            GITHUB_REF="refs/heads/dev", OPERATION="connectivity")
 
     def test_connectivity_cannot_create_bucket_or_access_retail_services(self):
@@ -40,8 +40,8 @@ class OperationSafetyTests(unittest.TestCase):
         self.assertEqual(self.values["ROLE_ARN"], role["Resource"])
 
     def test_wrong_ref_bucket_and_malformed_arn_are_rejected(self):
-        for name, value in [("GITHUB_REF", "refs/heads/bootstrap"), ("TF_STATE_BUCKET", "contributor-retail-fixture"),
-                            ("ROLE_ARN", f"arn:aws:iam::{ACCOUNT}/example-cloud-Earlier Contributor-cloudops-bootstrap")]:
+        for name, value in [("GITHUB_REF", "refs/heads/bootstrap"), ("TF_STATE_BUCKET", "retail-fixture"),
+                            ("ROLE_ARN", f"arn:aws:iam::{ACCOUNT}/cloudops-bootstrap")]:
             with self.subTest(name=name), self.assertRaises(ValueError):
                 config.configuration(dict(self.values, **{name: value}))
 
