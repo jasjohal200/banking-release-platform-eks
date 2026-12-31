@@ -29,10 +29,10 @@ locals {
   account = "123456789012"
   region  = "us-east-2"
   issuer  = trimprefix(var.oidc_issuer_url, "https://")
-  tags    = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "EarlierContributor", Purpose = "CloudEngineerTraining", Component = "runtime-prerequisites" }
+  tags    = { Project = "BankingReleasePlatform", Environment = "shared", ManagedBy = "Terraform", Owner = "JasJohal", Purpose = "CloudEngineerTraining", Component = "runtime-prerequisites" }
   environments = {
-    dev  = { role = "example-cloud-Earlier Contributor-banking-rds-monitoring", policy = "BankingReleasePlatformPhase6Session" }
-    prod = { role = "example-cloud-Earlier Contributor-banking-rds-monitoring-prod", policy = "BankingReleasePlatformPhase6ProdSession" }
+    dev  = { role = "banking-rds-monitoring", policy = "BankingReleasePlatformPhase6Session" }
+    prod = { role = "banking-rds-monitoring-prod", policy = "BankingReleasePlatformPhase6ProdSession" }
   }
 }
 data "aws_caller_identity" "current" {}
@@ -75,7 +75,7 @@ resource "aws_iam_role_policy_attachment" "monitoring" {
 # OIDC trust binds the live EKS issuer to one namespace/service account.
 resource "aws_iam_role" "payment" {
   for_each = local.environments
-  name     = "example-cloud-Earlier Contributor-banking-payment-runtime-${each.key}"
+  name     = "banking-payment-runtime-${each.key}"
   path     = "/"
   assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{
     Effect = "Allow", Principal = { Federated = var.oidc_provider_arn }, Action = "sts:AssumeRoleWithWebIdentity",
@@ -98,7 +98,7 @@ resource "aws_iam_role_policy" "payment" {
 # One cluster-scoped controller role uses the reviewed upstream policy. The
 # service account subject and EKS issuer are exact; application Pods cannot use it.
 resource "aws_iam_role" "controller" {
-  name = "example-cloud-Earlier Contributor-banking-alb-controller"
+  name = "banking-alb-controller"
   path = "/"
   assume_role_policy = jsonencode({ Version = "2012-10-17", Statement = [{
     Effect = "Allow", Principal = { Federated = var.oidc_provider_arn }, Action = "sts:AssumeRoleWithWebIdentity",
@@ -121,7 +121,7 @@ resource "aws_iam_role_policy" "controller" {
 # IRSA. The administrator-controlled boundary must allow these exact groups.
 resource "aws_iam_role_policy" "fargate_application_logs" {
   name = "BankingFargateApplicationLogs"
-  role = "example-cloud-Earlier Contributor-banking-fargate-execution"
+  role = "banking-fargate-execution"
   policy = jsonencode({ Version = "2012-10-17", Statement = [{
     Effect = "Allow"
     Action = ["logs:CreateLogStream", "logs:DescribeLogStreams", "logs:PutLogEvents"]
