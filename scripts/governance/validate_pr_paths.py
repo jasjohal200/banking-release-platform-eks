@@ -6,7 +6,7 @@ import urllib.request
 from pathlib import PurePosixPath
 
 # Verified GitHub user ID, not an AWS account ID. Changes require a security PR.
-CLOUD_OWNER_IDS = frozenset({150286776})
+CLOUD_OWNER_IDS = frozenset({12345678})  # placeholder owner ID; configure before use
 ROUTES = {
     "dev": frozenset({"feature/app", "bootstrap", "infra"}),
     "stage": frozenset({"dev"}),
