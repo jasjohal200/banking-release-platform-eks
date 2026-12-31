@@ -3,19 +3,6 @@
   "Statement": [
     {
       "Effect": "Allow",
-      "Action": "kms:CreateGrant",
-      "Resource": "arn:aws:kms:us-east-2:123456789012:key/__APPROVED_KMS_KEY_ID__",
-      "Condition": {
-        "StringEquals": {
-          "aws:RequestedRegion": "us-east-2"
-        },
-        "Bool": {
-          "kms:GrantIsForAWSResource": "true"
-        }
-      }
-    },
-    {
-      "Effect": "Allow",
       "Action": [
         "secretsmanager:CreateSecret",
         "secretsmanager:TagResource",

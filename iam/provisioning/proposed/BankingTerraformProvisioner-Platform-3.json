@@ -10,7 +10,7 @@
           "aws:RequestedRegion": "us-east-2",
           "aws:RequestTag/Project": "BankingReleasePlatform",
           "aws:RequestTag/Environment": "prod",
-          "eks:principalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-deploy-prod",
+          "eks:principalArn": "arn:aws:iam::123456789012:role/cloudops-deploy-prod",
           "eks:accessEntryType": "STANDARD"
         }
       }
@@ -157,7 +157,7 @@
     {
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster",
+      "Resource": "arn:aws:iam::123456789012:role/banking-eks-cluster",
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": "eks.amazonaws.com"
@@ -167,7 +167,7 @@
     {
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution",
+      "Resource": "arn:aws:iam::123456789012:role/banking-fargate-execution",
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": "eks-fargate-pods.amazonaws.com"
@@ -177,7 +177,7 @@
     {
       "Effect": "Allow",
       "Action": "iam:PassRole",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs",
+      "Resource": "arn:aws:iam::123456789012:role/banking-flow-logs",
       "Condition": {
         "StringEquals": {
           "iam:PassedToService": "vpc-flow-logs.amazonaws.com"

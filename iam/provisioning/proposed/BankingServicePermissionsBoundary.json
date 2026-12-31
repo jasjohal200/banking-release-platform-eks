@@ -17,7 +17,7 @@
           "aws:RequestedRegion": "us-east-2"
         },
         "ArnEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster"
+          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/banking-eks-cluster"
         }
       }
     },
@@ -38,7 +38,7 @@
           "aws:TagKeys": "false"
         },
         "ArnEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster"
+          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/banking-eks-cluster"
         }
       }
     },
@@ -51,7 +51,7 @@
           "aws:RequestedRegion": "us-east-2"
         },
         "ArnEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster"
+          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/banking-eks-cluster"
         }
       }
     },
@@ -64,7 +64,7 @@
           "aws:RequestedRegion": "us-east-2"
         },
         "ArnEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution"
+          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/banking-fargate-execution"
         }
       }
     },
@@ -85,7 +85,7 @@
           "aws:RequestedRegion": "us-east-2"
         },
         "ArnEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution"
+          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/banking-fargate-execution"
         }
       }
     },
@@ -102,7 +102,7 @@
           "aws:RequestedRegion": "us-east-2"
         },
         "ArnEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs"
+          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/banking-flow-logs"
         }
       }
     },
@@ -115,7 +115,7 @@
           "aws:RequestedRegion": "us-east-2"
         },
         "ArnEquals": {
-          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs"
+          "aws:PrincipalArn": "arn:aws:iam::123456789012:role/banking-flow-logs"
         }
       }
     },

@@ -18,12 +18,12 @@
         "s3:GetBucketTagging",
         "s3:GetLifecycleConfiguration"
       ],
-      "Resource": "arn:aws:s3:::contributor-banking-tfstate-123456789012"
+      "Resource": "arn:aws:s3:::banking-tfstate-123456789012"
     },
     {
       "Effect": "Allow",
       "Action": "s3:ListBucket",
-      "Resource": "arn:aws:s3:::contributor-banking-tfstate-123456789012",
+      "Resource": "arn:aws:s3:::banking-tfstate-123456789012",
       "Condition": {
         "StringLike": {
           "s3:prefix": [
@@ -40,7 +40,7 @@
         "s3:GetObject",
         "s3:PutObject"
       ],
-      "Resource": "arn:aws:s3:::contributor-banking-tfstate-123456789012/banking-release-platform/shared/iam-prerequisites/terraform.tfstate"
+      "Resource": "arn:aws:s3:::banking-tfstate-123456789012/banking-release-platform/shared/iam-prerequisites/terraform.tfstate"
     },
     {
       "Effect": "Allow",
@@ -49,7 +49,7 @@
         "s3:PutObject",
         "s3:DeleteObject"
       ],
-      "Resource": "arn:aws:s3:::contributor-banking-tfstate-123456789012/banking-release-platform/shared/iam-prerequisites/terraform.tfstate.tflock"
+      "Resource": "arn:aws:s3:::banking-tfstate-123456789012/banking-release-platform/shared/iam-prerequisites/terraform.tfstate.tflock"
     },
     {
       "Effect": "Allow",
@@ -61,10 +61,10 @@
         "iam:ListRoleTags"
       ],
       "Resource": [
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-bootstrap"
+        "arn:aws:iam::123456789012:role/banking-eks-cluster",
+        "arn:aws:iam::123456789012:role/banking-fargate-execution",
+        "arn:aws:iam::123456789012:role/banking-flow-logs",
+        "arn:aws:iam::123456789012:role/cloudops-bootstrap"
       ]
     },
     {
@@ -74,7 +74,7 @@
         "iam:GetPolicyVersion"
       ],
       "Resource": [
-        "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary",
+        "arn:aws:iam::123456789012:policy/banking-service-boundary",
         "arn:aws:iam::123456789012:policy/BankingTerraformProvisioner-IamPrerequisites",
         "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy",
         "arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy"
@@ -84,13 +84,13 @@
       "Effect": "Allow",
       "Action": "iam:CreateRole",
       "Resource": [
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs"
+        "arn:aws:iam::123456789012:role/banking-eks-cluster",
+        "arn:aws:iam::123456789012:role/banking-fargate-execution",
+        "arn:aws:iam::123456789012:role/banking-flow-logs"
       ],
       "Condition": {
         "StringEquals": {
-          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary",
+          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/banking-service-boundary",
           "aws:RequestTag/Project": "BankingReleasePlatform",
           "aws:RequestTag/Environment": "shared",
           "aws:RequestTag/ManagedBy": "Terraform"
@@ -101,9 +101,9 @@
       "Effect": "Allow",
       "Action": "iam:TagRole",
       "Resource": [
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs"
+        "arn:aws:iam::123456789012:role/banking-eks-cluster",
+        "arn:aws:iam::123456789012:role/banking-fargate-execution",
+        "arn:aws:iam::123456789012:role/banking-flow-logs"
       ],
       "Condition": {
         "StringEquals": {
@@ -116,13 +116,13 @@
     {
       "Effect": "Allow",
       "Action": "iam:AttachRolePolicy",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster",
+      "Resource": "arn:aws:iam::123456789012:role/banking-eks-cluster",
       "Condition": {
         "ArnEquals": {
           "iam:PolicyARN": "arn:aws:iam::aws:policy/AmazonEKSClusterPolicy"
         },
         "StringEquals": {
-          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary",
+          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/banking-service-boundary",
           "aws:ResourceTag/Project": "BankingReleasePlatform",
           "aws:ResourceTag/Environment": "shared"
         }
@@ -131,13 +131,13 @@
     {
       "Effect": "Allow",
       "Action": "iam:AttachRolePolicy",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution",
+      "Resource": "arn:aws:iam::123456789012:role/banking-fargate-execution",
       "Condition": {
         "ArnEquals": {
           "iam:PolicyARN": "arn:aws:iam::aws:policy/AmazonEKSFargatePodExecutionRolePolicy"
         },
         "StringEquals": {
-          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary",
+          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/banking-service-boundary",
           "aws:ResourceTag/Project": "BankingReleasePlatform",
           "aws:ResourceTag/Environment": "shared"
         }
@@ -146,10 +146,10 @@
     {
       "Effect": "Allow",
       "Action": "iam:PutRolePolicy",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs",
+      "Resource": "arn:aws:iam::123456789012:role/banking-flow-logs",
       "Condition": {
         "StringEquals": {
-          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/example-cloud-Earlier Contributor-banking-service-boundary",
+          "iam:PermissionsBoundary": "arn:aws:iam::123456789012:policy/banking-service-boundary",
           "aws:ResourceTag/Project": "BankingReleasePlatform",
           "aws:ResourceTag/Environment": "shared"
         }
@@ -158,7 +158,7 @@
     {
       "Effect": "Allow",
       "Action": "iam:SimulatePrincipalPolicy",
-      "Resource": "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-bootstrap"
+      "Resource": "arn:aws:iam::123456789012:role/cloudops-bootstrap"
     },
     {
       "Effect": "Deny",
@@ -172,9 +172,9 @@
         "iam:DeleteRolePolicy"
       ],
       "Resource": [
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-eks-cluster",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-fargate-execution",
-        "arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-flow-logs"
+        "arn:aws:iam::123456789012:role/banking-eks-cluster",
+        "arn:aws:iam::123456789012:role/banking-fargate-execution",
+        "arn:aws:iam::123456789012:role/banking-flow-logs"
       ]
     }
   ]
