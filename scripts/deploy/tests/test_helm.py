@@ -43,7 +43,7 @@ class HelmTests(unittest.TestCase):
         args = ["--set", "persistence.enabled=true", "--set", "persistence.accountSecretName=banking-dev-account-db",
             "--set", "persistence.paymentSecretName=banking-dev-payment-db", "--set", "persistence.caConfigMapName=banking-dev-db-ca",
             "--set", "messaging.enabled=true", "--set", "messaging.approved=true",
-            "--set", "messaging.roleArn=arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-banking-payment-runtime-dev",
+            "--set", "messaging.roleArn=arn:aws:iam::123456789012:role/banking-payment-runtime-dev",
             "--set", "messaging.queueUrl=https://sqs.us-east-2.amazonaws.com/123456789012/banking-dev-payments",
             "--set", "messaging.deadLetterQueueUrl=https://sqs.us-east-2.amazonaws.com/123456789012/banking-dev-payments-dlq"]
         items = render(*args)
@@ -52,7 +52,7 @@ class HelmTests(unittest.TestCase):
             self.assertEqual(item["automountServiceAccountToken"], payment)
             self.assertEqual("eks.amazonaws.com/role-arn" in item["metadata"]["annotations"], payment)
         with self.assertRaises(ValueError):
-            render(*args, "--set", "messaging.roleArn=arn:aws:iam::123456789012:role/example-cloud-Earlier Contributor-cloudops-bootstrap")
+            render(*args, "--set", "messaging.roleArn=arn:aws:iam::123456789012:role/cloudops-bootstrap")
         with self.assertRaises(ValueError):
             render(*args, "--set", "messaging.deadLetterQueueUrl=https://sqs.us-east-2.amazonaws.com/123456789012/banking-dev-payments")
 
@@ -60,7 +60,7 @@ class HelmTests(unittest.TestCase):
         for item in render():
             meta = item["metadata"]
             self.assertEqual(meta["labels"]["banking.example/environment"], "dev")
-            self.assertEqual(meta["annotations"]["banking.example/owner"], "EarlierContributor")
+            self.assertEqual(meta["annotations"]["banking.example/owner"], "JasJohal")
             self.assertIn(meta["labels"]["app.kubernetes.io/component"], ["account", "payment"])
             self.assertEqual(len(meta["labels"]["app.kubernetes.io/version"]), 12)
             self.assertTrue(meta["annotations"]["banking.example/image-digest"].startswith("sha256:"))

@@ -114,7 +114,7 @@ class SharedClusterTests(unittest.TestCase):
             bad["deployments"]["payment"][field]=value
             with self.assertRaises(ValueError):
                 snapshot.compare(before, bad)
-        for changes in [{"verifiedFargateAndSmoke":False},{"namespace":"banking-prod"},{"account":"123456789012"}]:
+        for changes in [{"verifiedFargateAndSmoke":False},{"namespace":"banking-prod"},{"account":"210987654321"}]:
             with self.assertRaises(ValueError):
                 snapshot.compare(before, after | changes)
 
