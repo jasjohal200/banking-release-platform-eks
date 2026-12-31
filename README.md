@@ -1,6 +1,6 @@
 # Banking Release Platform on AWS EKS
 
-> **Project contributors:** Jas Johal (@jasjohal200) and Earlier Contributor (@earlier-contributor). **Original repository:** [earlier-contributor/BankingReleasePlatform-AWS-EKS](https://github.com/earlier-contributor/BankingReleasePlatform-AWS-EKS).
+> **Contributors:** Jas Johal (@jasjohal200) and an earlier contributor whose personal identifiers are omitted by agreement. Earlier contributions remain in the project history.
 
 A fictional banking release platform built to practise the work behind
 application support, production support and junior DevOps roles: two .NET
