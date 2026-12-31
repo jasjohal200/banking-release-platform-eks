@@ -31,7 +31,7 @@ def document(path):
 
 def trust_update(current, account, settings):
     prefix = settings["sub_claim_prefix"]
-    expected = "repo:earlier-contributor@150286776/BankingReleasePlatform-AWS-EKS@1413860979"
+    expected = "repo:jasjohal200@<GITHUB_OWNER_ID>/banking-release-platform-eks@<GITHUB_REPO_ID>"
     if settings.get("use_default") is not True or settings.get("use_immutable_subject") is not True or prefix != expected:
         raise ValueError("OIDC settings differ from the verified repository; inspect before proceeding.")
     statement = {

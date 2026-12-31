@@ -11,10 +11,10 @@ def configuration(values):
         raise ValueError("AWS operations must run from reviewed dev.")
     if not re.fullmatch(r"[0-9]{12}", account) or not re.fullmatch(r"[a-z]{2}-[a-z]+-[0-9]+", region):
         raise ValueError("Supply the reviewed AWS account and Region.")
-    if bucket != "contributor-banking-tfstate-" + account:
+    if bucket != "banking-tfstate-" + account:
         raise ValueError("Use this project's proposed dedicated bucket; other buckets need separate review.")
     role = values.get("ROLE_ARN", "")
-    if not re.fullmatch(r"arn:aws:iam::" + account + r":role/(?:[A-Za-z0-9+=,.@_-]+/)*example-cloud-Earlier Contributor-cloudops-bootstrap", role):
+    if not re.fullmatch(r"arn:aws:iam::" + account + r":role/(?:[A-Za-z0-9+=,.@_-]+/)*cloudops-bootstrap", role):
         raise ValueError("Copy the existing role ARN from IAM, including :role/ and any actual path.")
     operation = values["OPERATION"]
     if operation not in {"connectivity", "initialize", "plan", "apply"}:

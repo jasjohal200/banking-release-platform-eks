@@ -23,7 +23,7 @@ def checked(command, runner):
 
 
 def verify(bucket, account, region, root, runner=subprocess.run):
-    if not re.fullmatch(r"[0-9]{12}", account) or bucket != "contributor-banking-tfstate-" + account:
+    if not re.fullmatch(r"[0-9]{12}", account) or bucket != "banking-tfstate-" + account:
         raise ValueError("Lock verification is limited to the approved Banking bucket.")
     if region != "us-east-2" or root not in ROOT_KEYS:
         raise ValueError("Use only the approved Phase 2 Region and roots.")

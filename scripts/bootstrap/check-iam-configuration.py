@@ -28,7 +28,7 @@ def read(operation, *arguments):
 
 def main():
     account, arn = os.environ["AWS_EXPECTED_ACCOUNT_ID"], os.environ["ROLE_ARN"]
-    role_name = "example-cloud-Earlier Contributor-cloudops-bootstrap"
+    role_name = "cloudops-bootstrap"
     problems = []
     provider = read("get-open-id-connect-provider", "--open-id-connect-provider-arn",
                     f"arn:aws:iam::{account}:oidc-provider/token.actions.githubusercontent.com")

@@ -21,7 +21,7 @@ def aws(operation, *args):
 
 
 def seed(bucket, account, region, resume=False, caller=aws):
-    if not re.fullmatch(r"[0-9]{12}", account) or bucket != "contributor-banking-tfstate-" + account:
+    if not re.fullmatch(r"[0-9]{12}", account) or bucket != "banking-tfstate-" + account:
         raise ValueError("Initialization is limited to this account's explicitly approved Banking bucket.")
     if not re.fullmatch(r"[a-z]{2}-[a-z]+-[0-9]+", region) or region == "us-east-1":
         raise ValueError("Review a LocationConstraint Region; current proposal is us-east-2.")
