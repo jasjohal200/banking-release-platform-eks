@@ -1,6 +1,6 @@
 # Additive Banking provisioning proposals
 
-Use [the current single-role design and authorization checkpoint](../../docs/infrastructure/SINGLE-PROVISIONER.md). These files are proposals, not installed policies. Preserve CloudOpsTrackerBootstrap, BankingReleasePlatformState, every existing attachment, all Retail/Banking trust and unrelated roles. The proposed service boundary is administrator-owned outside Terraform.
+These files are proposals, not installed policies. Deployment identity values are placeholders (`123456789012` account, neutral role-name prefixes); configure your own account, roles, boundary, and OIDC trust, and review every policy against your actual plan before apply. The proposed service boundary is administrator-owned outside Terraform.
 
 [review-manifest.json](proposed/review-manifest.json) lists exact canonical SHA256s, managed-policy sizes and unresolved inputs. The IAM-stage, boundary, state and optional read-only simulation proposals contain no unresolved identifiers. Platform/data templates must be finalized and reviewed against the actual protected plan before apply; never paste templates or infer authorization from offline validation.
 
