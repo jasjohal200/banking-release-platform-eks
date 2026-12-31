@@ -27,7 +27,7 @@ variable "vpc_cidr" {
 }
 variable "owner" {
   type    = string
-  default = "EarlierContributor"
+  default = "JasJohal"
 }
 variable "cost_center" {
   type     = string
@@ -47,7 +47,7 @@ resource "terraform_data" "prerequisites" {
     precondition {
       condition = (var.aws_region == "us-east-2" && var.expected_account_id == "123456789012" &&
         data.aws_caller_identity.current.account_id == var.expected_account_id &&
-      var.state_bucket_name == "contributor-banking-tfstate-123456789012")
+      var.state_bucket_name == "banking-tfstate-123456789012")
       error_message = "Use only the verified Ohio Banking account and existing state bucket."
     }
   }
